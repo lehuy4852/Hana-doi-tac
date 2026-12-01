@@ -1,0 +1,22 @@
+{
+ "version": 1,
+ "day": {
+  "date": "",
+  "count": 0
+ },
+ "sent": [],
+ "chat_last": {},
+ "digest": {
+  "queue": [
+   {
+    "id": "b9f1ab8637e4",
+    "group": "job",
+    "title": "kết quả",
+    "ts": 1796110786.84512
+   }
+  ],
+  "last_slot": ""
+ },
+ "act": {},
+ "learned": {}
+}
