@@ -6,6 +6,12 @@ Hana version history, newest first. Read it in the app under **Settings → Upda
 
 Format: each version is a `## [x.y.z] - date` block, with changes grouped under `### Added / Fixed / Improved / Security`.
 
+## [1.1.0] - 2026-12-25
+### Added
+- **Posts page: posts to your Pages from Google Drive links.** Paste one Drive folder link per Page. Each sub-folder is a post, its name is when it goes out (for example `26-12 19h00`), and it holds photos or one video plus a caption file. Hana reads the folder every 15 minutes, shows a calendar by Page and posts on time. A post with no time, caption or media is not posted and shows what to fix.
+- **A Zalo group is told when a Page needs a person.** When a customer complains or asks what the assistant cannot answer, Hana sends a holding line, stops the assistant in that chat and posts to the Zalo group you pick. Turn it on in the Posts page, Zalo assistant card.
+- **The Zalo assistant manages groups.** List, add and remove members, create and delete reminders, tag everyone or chosen people.
+
 ## [1.0.0] - 2026-12-01
 ### Added
 - **A home page of ready-made tasks.** Hana opens on a box to type what you need and cards for common jobs: orders report, write a post, check ad results, watch a competitor page, summarize a video, reply to customers.
