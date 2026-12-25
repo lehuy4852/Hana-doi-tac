@@ -170,7 +170,9 @@ check("the batched /threads/setup builds https addresses",
 check("X-Forwarded-For is still not passed on", "x-forwarded-for" not in read_batch._FORWARD)
 
 src = (ROOT / "server" / "main.py").read_text(encoding="utf-8")
-check("the route is registered at the end of main.py", src.rstrip().endswith("return await read_batch.handle(app, request)"))
+# Newer features may register after it; no older route written in main.py may.
+check("the route is registered at the end of main.py", src.rindex("\n@app.") == src.index('\n@app.post("/batch")')
+      and "return await read_batch.handle(app, request)" in src)
 for name in ("server/read_batch.py", "tests/python/test_read_batch.py"):
     s = (ROOT / name).read_text(encoding="utf-8")
     check(f"{name} has no long dash", chr(0x2014) not in s and chr(0x2013) not in s)

@@ -8716,5 +8716,95 @@
    "POST"
   ],
   "trong": null
+ },
+ {
+  "order": 875,
+  "type": "APIRoute",
+  "path": "/page-posts",
+  "name": "page_posts_view",
+  "methods": [
+   "GET"
+  ],
+  "trong": null
+ },
+ {
+  "order": 876,
+  "type": "APIRoute",
+  "path": "/page-posts/key",
+  "name": "page_posts_key",
+  "methods": [
+   "POST"
+  ],
+  "trong": null
+ },
+ {
+  "order": 877,
+  "type": "APIRoute",
+  "path": "/page-posts/folder",
+  "name": "page_posts_folder",
+  "methods": [
+   "POST"
+  ],
+  "trong": null
+ },
+ {
+  "order": 878,
+  "type": "APIRoute",
+  "path": "/page-posts/scan",
+  "name": "page_posts_scan",
+  "methods": [
+   "POST"
+  ],
+  "trong": null
+ },
+ {
+  "order": 879,
+  "type": "APIRoute",
+  "path": "/page-posts/act",
+  "name": "page_posts_act",
+  "methods": [
+   "POST"
+  ],
+  "trong": null
+ },
+ {
+  "order": 880,
+  "type": "APIRoute",
+  "path": "/page-posts/thumb/{fid}",
+  "name": "page_posts_thumb",
+  "methods": [
+   "GET"
+  ],
+  "trong": null
+ },
+ {
+  "order": 881,
+  "type": "APIRoute",
+  "path": "/page-alerts",
+  "name": "page_alerts_view",
+  "methods": [
+   "GET"
+  ],
+  "trong": null
+ },
+ {
+  "order": 882,
+  "type": "APIRoute",
+  "path": "/page-alerts/groups",
+  "name": "page_alerts_groups",
+  "methods": [
+   "GET"
+  ],
+  "trong": null
+ },
+ {
+  "order": 883,
+  "type": "APIRoute",
+  "path": "/page-alerts/settings",
+  "name": "page_alerts_settings",
+  "methods": [
+   "POST"
+  ],
+  "trong": null
  }
 ]

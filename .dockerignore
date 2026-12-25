@@ -51,6 +51,8 @@ server/.sessions_meta.json
 server/.auth_stamp.json
 server/security_log*.jsonl
 server/.login_networks.json
+server/page_autopost.json
+server/page_alerts.json
 server/.oauth_mcp.json
 server/.mcp_config.json
 server/.mcp_hub_*.json

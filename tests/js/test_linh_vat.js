@@ -159,9 +159,9 @@ check("ui_targets.py: bí danh 'tro ly' của NHÓM nay trỏ sang bo_nao", /"tr
 // ---- 7. Thanh bên gọn một tầng ----
 check("console.js: không còn nhóm tro_ly", !/id: "tro_ly"/.test(console_js));
 // 2026-11-05 (owner): Chat stands alone as the first rail row; the Brain group keeps home, files, learn.
-// HANA (01/12/2026): five standalone rows (start, chat, workspace, tasks, mcp); the Brain group id keeps its pages for voice commands.
-check("console.js: năm mục đứng riêng ở đầu thanh bên, nhóm bo_nao còn home/files/learn",
-  /const RAIL_TOP = \["start", "chat", "workspace", "tasks", "mcp"\];/.test(console_js) && /ids: \["home", "files", "learn"\]/.test(console_js));
+// HANA (01/12/2026): six standalone rows (posts added 25/12/2026); the Brain group id keeps its pages for voice commands.
+check("console.js: sáu mục đứng riêng ở đầu thanh bên, nhóm bo_nao còn home/files/learn",
+  /const RAIL_TOP = \["start", "chat", "workspace", "tasks", "posts", "mcp"\];/.test(console_js) && /ids: \["home", "files", "learn"\]/.test(console_js));
 check("i18n: không còn khoá nhóm tro_ly", vi["nav.group.tro_ly"] === undefined && en["nav.group.tro_ly"] === undefined);
 // 2026-11-05 (owner): "thay chữ đồ thị và biểu tượng đồ thị thành neural network (Mạng nơ-ron)".
 // HANA: nhãn đổi thành "Sơ đồ bộ nhớ" / "Memory map" cho người không rành kỹ thuật.

@@ -19,7 +19,7 @@ import unicodedata
 # Thêm trang mới thì thêm ở cả ba chỗ.
 PAGES = (
     "home", "chat", "settings", "workspace", "teams", "skills", "chatbots", "conversations", "files",
-    "terminal", "coding", "tasks", "webhooks", "learn", "models", "channels", "mcp", "plugins",
+    "terminal", "coding", "tasks", "webhooks", "posts", "learn", "models", "channels", "mcp", "plugins",
     "packs", "logs", "account", "usage", "logins", "pet", "share", "start",
 )
 
@@ -46,6 +46,8 @@ ALIASES = {
     "shared links": "share", "quan ly chia se": "share",
     "tu hoc": "tasks", "self improve": "tasks", "hoc": "learn",
     "viec dinh ky": "tasks", "nhac hen": "tasks",
+    # 2026-12-25: posts to Pages from Google Drive links.
+    "dang bai": "posts", "tu dong dang bai": "posts", "lich dang bai": "posts", "dang bai tu dong": "posts", "posts": "posts",
     "webhook": "webhooks", "webhooks": "webhooks", "hook": "webhooks",
     # 2026-11-09: the page is labelled "Tích hợp" (Integrations) and also holds the API tokens of the CLI.
     "tich hop": "webhooks", "integration": "webhooks", "integrations": "webhooks", "token api": "webhooks",

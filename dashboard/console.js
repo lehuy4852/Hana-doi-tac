@@ -35,6 +35,7 @@
     // Nhóm chat team (0.140.0): nhiều trợ lý cùng một khung chat, cạnh trang Trợ lý.
     teams: "users",
     chatbots: "headset",
+    posts: "calendar",
     conversations: "messages-square",
     skills: "puzzle",
     files: "folder-tree",
@@ -112,7 +113,7 @@
   // tiếng Việt khi thiếu key, nên một bản dịch làm dở không bao giờ để lại key trần trên rail.
   const RAIL_ITEMS = [
     "home", "chat", "settings", "workspace", "teams", "skills", "chatbots", "conversations", "files",
-    "terminal", "coding", "tasks", "webhooks", "learn", "models", "channels", "mcp", "plugins",
+    "terminal", "coding", "tasks", "webhooks", "posts", "learn", "models", "channels", "mcp", "plugins",
     "packs", "logs", "account", "usage", "logins", "pet", "share", "start",
   ].map(id => ({ id, icon: ICON[id], get label() { return t(`page.${id}.label`); } }));
 
@@ -133,7 +134,7 @@
     // can code, so a separate Coding area is redundant. Terminal lives here; Coding stays a real
     // page (old links, voice commands) but is hidden from the rail, see RAIL_AN.
     { id: "nang_luc", get label() { return t("nav.group.nang_luc"); },    icon: GICON.nang_luc,    ids: ["workspace", "teams", "conversations", "skills", "plugins", "terminal"] },
-    { id: "viec", get label() { return t("nav.group.viec"); },        icon: GICON.viec,        ids: ["tasks", "webhooks"] },
+    { id: "viec", get label() { return t("nav.group.viec"); },        icon: GICON.viec,        ids: ["tasks", "webhooks", "posts"] },
     { id: "ket_noi", get label() { return t("nav.group.ket_noi"); },     icon: GICON.ket_noi,     ids: ["mcp", "packs", "channels", "logins"] },
     { id: "he_thong", get label() { return t("nav.group.he_thong"); },    icon: GICON.he_thong,    ids: ["models", "settings", "share", "account"], foot: true },
   ];
@@ -142,7 +143,8 @@
   // 2026-11-05 (owner): "phần trò chuyện tách luôn ra làm mục đầu tiên". Not a group, so voice commands that open a
   // group (ui_targets.GROUPS) never see it; opening the page itself works as before.
   // HANA (01/12/2026): nam muc dung rieng, dung bo cuc Huy duyet: Trang chu, Tro chuyen, Doi AI, Viec, Ket noi.
-  const RAIL_TOP = ["start", "chat", "workspace", "tasks", "mcp"];
+  // 25/12/2026: "Dang bai" (tu dang len Page tu link Drive) la muc thu sau, chu du an yeu cau cho ban doi tac.
+  const RAIL_TOP = ["start", "chat", "workspace", "tasks", "posts", "mcp"];
 
   // Trang CÓ THẬT nhưng KHÔNG hiện trên thanh bên. Bỏ hẳn khỏi `RAIL_ITEMS` thì không dùng
   // được, vì đó mới là nguồn icon và nhãn; nên chỗ ẩn nằm ở đây.
@@ -160,7 +162,7 @@
   // "coding" (0.347.0): coding happens in any chat with a folder attached, so the Coding page left
   // the rail with the Code group; its id still opens it.
   const RAIL_AN = new Set(["chatbots", "usage", "pet", "logs", "coding"]);
-  // HANA: thanh ben chi co 5 muc dung rieng (RAIL_TOP) va MOT nhom gap "Cai dat nang cao" chua moi trang con lai.
+  // HANA: thanh ben chi co 6 muc dung rieng (RAIL_TOP) va MOT nhom gap "Cai dat nang cao" chua moi trang con lai.
   // RAIL_GROUPS o tren giu nguyen id nhom cho lenh bang loi (open_group): nhom nao cung mo ra nhom gop nay.
   // Thu tu trong nhom gop: thu hay dung dung truoc. Trang nao chua co ten o day thi tu xep xuong cuoi.
   const HANA_ADVANCED_PAGES = ["models", "conversations", "teams", "skills", "home", "files", "learn", "webhooks",
@@ -208,7 +210,7 @@
   //
   // `page.<id>.title` cho phép tiêu đề trang KHÁC nhãn trên rail khi cần (rail chật nên
   // "Việc", trang rộng nên "Việc (Kanban)"); thiếu key đó thì tự rơi về `page.<id>.label`.
-  const VIEW_META = Object.fromEntries(["start", "home", "chat", "settings", "workspace", "teams", "skills", "files", "terminal", "coding", "tasks", "webhooks", "chatbots", "conversations", "learn", "models", "channels", "mcp", "plugins", "packs", "logs", "account", "usage", "pet", "share", "logins"].map(id => [id, {
+  const VIEW_META = Object.fromEntries(["start", "home", "chat", "settings", "workspace", "teams", "skills", "files", "terminal", "coding", "tasks", "webhooks", "chatbots", "conversations", "learn", "models", "channels", "mcp", "plugins", "packs", "logs", "account", "usage", "pet", "share", "logins", "posts"].map(id => [id, {
     icon: VIEW_ICON[id],
     get label() {
       const rieng = t(`page.${id}.title`);
@@ -624,7 +626,7 @@
   const NHOM_TRANG = {
     workspace: ["congviec"], teams: ["congviec", "teams"], packs: ["packs"], plugins: ["packs"], mcp: ["packs"],
     conversations: ["hoithoai"], chatbots: ["hoithoai"], usage: ["usage"], webhooks: ["webhooks"],
-    tasks: ["nhiemvu"],
+    tasks: ["nhiemvu"], posts: ["posts"],
     // 2026-11-23: studio.js and workspace.js load with "congviec", so every page in STUDIO_PAGES waits for it too.
     skills: ["congviec"],
   };
@@ -742,6 +744,11 @@
       return window.JavisTasks.mount(el);
     }
     if (id === "webhooks") return renderWebhooks(el);
+    if (id === "posts") {
+      if (window.JavisPagePosts) return window.JavisPagePosts.mount(el);
+      el.innerHTML = placeholder("posts", window.t("cs.mod_not_ready", { ten: "page-posts.js" }));
+      return;
+    }
     if (id === "logins") {
       // 0.251.0: the Login vault page lives in login-vault.js, delegated like the Packs page.
       if (window.JavisLoginVault) return window.JavisLoginVault.mount(el);

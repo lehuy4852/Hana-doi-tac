@@ -88,5 +88,8 @@
   "bpick.delete_msg": "confirm: inline delete-brain confirmation under the row the user chose to delete",
   "bpick.default_msg": "confirm: inline make-default confirmation under the row the user starred",
   "bpick.import_lead": "content: the upload view the user opened from the brain picker",
-  "lv.act_q": "confirm: asked before letting Hana click and fill forms with a stored sign-in"
+  "lv.act_q": "confirm: asked before letting Hana click and fill forms with a stored sign-in",
+  "pp.how_share": "content: inside the folded How to arrange block of the Posts page, opened by the user",
+  "pp.how_rules": "content: inside the folded How to arrange block of the Posts page, opened by the user",
+  "pp.tree": "content: the sample Drive folder layout inside the same folded block"
 }

@@ -36056,3 +36056,11 @@ async def plan_limits_get(goi: int = 0):
 async def batch_reads(request: Request):
     import read_batch
     return await read_batch.handle(app, request)
+
+
+# Posts page (2026-12-25): auto-posting to Pages from Google Drive links, and Page chats that need a person announced in a
+# Zalo group. Registered at the end so the route table only grows at the end.
+import page_autopost  # noqa: E402
+page_autopost.register(app)
+import page_alerts  # noqa: E402
+page_alerts.register(app)

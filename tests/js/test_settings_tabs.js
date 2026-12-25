@@ -9,12 +9,12 @@ const src = fs.readFileSync(path.join(__dirname, "../../dashboard/console.js"), 
 const railCtx = { ICON: {}, GICON: {}, t: k => k };
 vm.createContext(railCtx);
 vm.runInContext(src.slice(src.indexOf("  const RAIL_ITEMS ="), src.indexOf("  // Nhãn nhóm chứa")) + "\nglobalThis.groups = railGroups();", railCtx);
-// HANA (01/12/2026): the rail is five standalone rows plus ONE folded "Advanced" group; the pinned System (foot)
+// HANA (01/12/2026): the rail is six standalone rows (Posts added 25/12/2026) plus ONE folded "Advanced" group; the pinned System (foot)
 // group is gone. Models still leads the folded group and Settings, Share, Account still close it, in that order.
 const ids = g => Array.from(g.items, i => i.id);
-assert.equal(railCtx.groups.length, 2, "five standalone rows and one folded group, nothing else");
+assert.equal(railCtx.groups.length, 2, "six standalone rows and one folded group, nothing else");
 assert.ok(!railCtx.groups.some(g => g.foot), "no group is pinned to the foot of the rail any more");
-assert.deepEqual(ids(railCtx.groups[0]), ["start", "chat", "workspace", "tasks", "mcp"]);
+assert.deepEqual(ids(railCtx.groups[0]), ["start", "chat", "workspace", "tasks", "posts", "mcp"]);
 assert.ok(railCtx.groups[0].solo, "the top rows are a headerless block");
 const advanced = railCtx.groups[1];
 assert.equal(advanced.label, "nav.group.nang_cao");

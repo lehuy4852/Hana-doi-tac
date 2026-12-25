@@ -224,3 +224,7 @@ server/client_errors.tmp
 # Desktop installers built by packaging/ (CI publishes them on the "desktop" release)
 /dist/
 packaging/windows/Vietnamese.isl
+
+# Posts page (2026-12-25): the Google key and the posts, customer messages in alerts
+page_autopost.json
+page_alerts.json

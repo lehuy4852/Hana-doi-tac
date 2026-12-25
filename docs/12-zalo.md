@@ -68,12 +68,18 @@ Mới đăng nhập Zalo vào Javis thì Hộp thư chỉ có tin từ lúc bậ
 | `zalo_get_group_joins` | Ai đã vào nhóm và vào lúc nào, lọc theo nhóm, người hoặc khoảng ngày | Đọc |
 | `zalo_list_join_requests` | Ai đang xin vào một nhóm phải duyệt | Đọc |
 | `zalo_review_join_requests` | Duyệt hoặc từ chối người xin vào nhóm | Nguy hiểm |
+| `zalo_list_group_members` | Thành viên một nhóm: userId, tên, vai trò (trưởng, phó, thành viên), nick này có được kích người không (từ javis-zalo 1.15.0) | Đọc |
+| `zalo_add_group_members` | Thêm người vào nhóm theo userId hoặc số điện thoại, tối đa 10 người một lần | Nguy hiểm |
+| `zalo_remove_group_members` | Kích người khỏi nhóm, tối đa 10 người một lần, không bao giờ kích chính nick này hay trưởng nhóm. Cần nick là trưởng hoặc phó nhóm | Nguy hiểm |
+| `zalo_list_reminders` | Các nhắc hẹn của nhóm hoặc chat riêng, giờ Việt Nam | Đọc |
+| `zalo_create_reminder` | Tạo nhắc hẹn, giờ Việt Nam `YYYY-MM-DD HH:mm`, lặp hằng ngày/tuần/tháng | Nguy hiểm |
+| `zalo_remove_reminder` | Xoá một nhắc hẹn | Nguy hiểm |
 | `zalo_list_threads` | Liệt kê các cuộc chat đang có trong bộ đệm | Đọc |
 | `zalo_search_threads` | Tìm nhóm hoặc người theo tên | Đọc |
 | `zalo_get_labels` | Tag (thẻ phân loại) chủ gắn cho cuộc chat trong app Zalo, của một cuộc chat hoặc tất cả (từ javis-zalo 1.6.0) | Đọc |
 | `zalo_view_media` | Tải/mở ảnh, âm thanh hoặc video trên máy chủ (bộ não không thấy ảnh, xem `zalo_read_images` bên dưới) | Đọc |
 | `zalo_mark_read` | Đánh dấu đã xử lý đến một cursor | Ghi |
-| `zalo_send_message` | Gửi tin cho cá nhân hoặc nhóm | Nguy hiểm |
+| `zalo_send_message` | Gửi tin cho cá nhân hoặc nhóm; trong nhóm tag được cả nhóm (`mentionAll`) hoặc từng người (`mentions`) từ javis-zalo 1.16.0 | Nguy hiểm |
 | `zalo_send_file` | Gửi file (Excel, PDF, Word...) kèm lời nhắn, chỉ file nằm trong hộp gửi của phiên (xem "Gửi ảnh và file") | Nguy hiểm |
 
 Danh sách trên theo mã nguồn `javis-zalo` 1.5.0. Tên tham số lấy từ mã nguồn: kiểu cuộc chat của
@@ -233,8 +239,11 @@ Zalo, vì kết nối mới sẽ đá MCP ra.
 
 ## Tag người, ghi chú, nhắc hẹn và poll
 
-`zalo_send_message` chỉ gửi chữ nên không tag được ai, và MCP của Zalo cũng không có ghi chú, nhắc hẹn hay poll. Gói
-`javis.zalo` bù đúng các chỗ đó bằng năm tool, mọi bộ não đều gọi được:
+Từ javis-zalo 1.16.0, kết nối Zalo tự tag được mà không cần cài thêm gì: nói “nhắn nhóm Kinh doanh, tag tất cả: 9h họp” hoặc
+“tag chị Lan với anh Minh”. Trợ lý kiểm tra người đó có trong nhóm trước khi gửi; không có thì tin không đi. Zalo có thể từ
+chối `@All` nếu nhóm chỉ cho trưởng, phó nhóm tag tất cả.
+
+Ghi chú và poll thì cần gói `javis.zalo`. Gói này có năm tool, mọi bộ não đều gọi được:
 
 | Tool | Công dụng | Mức thao tác |
 |---|---|---|
