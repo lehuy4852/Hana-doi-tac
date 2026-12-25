@@ -56,6 +56,8 @@ from fastapi.responses import HTMLResponse, StreamingResponse, JSONResponse, Fil
 from dotenv import load_dotenv
 
 load_dotenv(Path(__file__).parent.parent / ".env")
+import env_alias  # noqa: E402
+env_alias.apply()   # HANA_X, the name shown on screen, is copied into JAVIS_X, the name the code reads
 # No time cap on one Claude Code / Codex tool call unless the owner sets one (owner 2026-11-07: remove every model time
 # cap). claude_sdk_engine.py is pinned byte for byte (qualified native profile) and still names "3600" as its default,
 # so the default is set here, before any engine runs; the other engines name "0" in their own source.
@@ -1921,11 +1923,11 @@ async def auth_setup(request: Request, username: str = Form(...), password: str 
              detail="no password on file but an owner account existed; the form only opens on the machine itself")
         return JSONResponse({"ok": False, "setup_locked": True, "error": localefmt.chu(
             "Máy này đã có chủ nhưng mật khẩu đang bị mất, nên không tạo tài khoản mới từ đây được. Chủ máy lấy "
-            "lại quyền bằng một trong hai cách: đặt JAVIS_ADMIN_PASSWORD (Environment của VPS hoặc tệp .env) rồi "
+            "lại quyền bằng một trong hai cách: đặt HANA_ADMIN_PASSWORD (Environment của VPS hoặc tệp .env) rồi "
             "khởi động lại Hana, hoặc chạy python tools/reset_auth.py trên máy chủ rồi đặt mật khẩu mới trong "
             "vòng 24 giờ.",
             "This Hana already has an owner but the password is missing, so a new account cannot be created from "
-            "here. The owner gets back in either way: set JAVIS_ADMIN_PASSWORD (the VPS Environment or the .env "
+            "here. The owner gets back in either way: set HANA_ADMIN_PASSWORD (the VPS Environment or the .env "
             "file) and restart Hana, or run python tools/reset_auth.py on the server and set a new password "
             "within 24 hours.")}, status_code=403)
     # MÃ THIẾT LẬP đã bỏ (0.64.47, chủ dự án chốt 24/09): lần đầu chỉ cần tên + mật khẩu, bảo
@@ -1999,10 +2001,10 @@ async def auth_login(request: Request, username: str = Form(...), password: str 
         # the docs, so this tells an attacker nothing new.
         if isinstance((cfg.get("auth") or {}).get("env_applied"), dict):
             loi += " " + localefmt.chu(
-                "Máy chủ này đặt tài khoản qua biến môi trường: tên đăng nhập là JAVIS_ADMIN_USER "
-                "(mặc định admin), mật khẩu là JAVIS_ADMIN_PASSWORD của lần Redeploy gần nhất.",
-                "This server sets the account from its environment: the username is JAVIS_ADMIN_USER "
-                "(default admin) and the password is JAVIS_ADMIN_PASSWORD from the last redeploy.")
+                "Máy chủ này đặt tài khoản qua biến môi trường: tên đăng nhập là HANA_ADMIN_USER "
+                "(mặc định admin), mật khẩu là HANA_ADMIN_PASSWORD của lần Redeploy gần nhất.",
+                "This server sets the account from its environment: the username is HANA_ADMIN_USER "
+                "(default admin) and the password is HANA_ADMIN_PASSWORD from the last redeploy.")
         return JSONResponse({"ok": False, "error": loi}, status_code=401)
     # totp_hong: 2FA bật trong file nhưng secret không giải mã được (mất .secret_key).
     # Vẫn PHẢI hỏi mã (fail-closed) - chỉ mã khôi phục qua được vì nó băm, không mã hoá.
@@ -6208,7 +6210,13 @@ def _apply_mcp(cli, mode="full", brain=None):
         # đúng ở đường chat; nay chat đã chạy cwd=brain, nhưng đặt rõ thì đúng ở MỌI chỗ dựng engine.
         cli.javis_vault = _brain_root(brain) if brain else None
         if _hub_enabled():
-            cli.mcp_config = mcp_hub.claude_config_path(mode)
+            # 2026-12-04 (owner's bug report): the hub config ALWAYS names the brain this run belongs to. Without the
+            # X-Javis-Vault header the hub guessed "the brain of the latest chat", so a schedule made in brain TCT that
+            # fired while the dashboard had brain LÊ HUY open read the wrong vault ("nằm ngoài bộ não đang làm việc")
+            # and lost the Zalo tools of TCT. Naming the brain adds no tool: the hub grants the same file tools to a
+            # guessed brain, it only stops guessing. The file is per brain (hashed suffix), so parallel runs of two
+            # brains never read each other's header.
+            cli.mcp_config = mcp_hub.claude_config_path(mode, vault_root=cli.javis_vault)
             # `strict` = chỉ dùng MCP của Hana, bỏ qua config MCP sẵn có của máy. Ở mức FULL
             # thì cờ này bị bỏ qua, cố ý: connector ambient của tài khoản Claude (Gmail, Google
             # Drive, Lịch) nằm ngoài registry của Hana và chỉ gọi được bằng tool native, nên
@@ -8858,11 +8866,11 @@ def _vi_sao_khong_co_model(provider: str, m: dict, cause: str = "") -> str:
                 "Không thấy Codex CLI trên máy - danh sách model của gói ChatGPT do chính "
                 "Codex cấp. Cài bằng `npm i -g @openai/codex` (macOS có thể dùng "
                 "`brew install codex`) rồi bấm lại. Cài ở chỗ lạ thì trỏ thẳng bằng biến "
-                "môi trường JAVIS_CODEX_BIN.",
+                "môi trường HANA_CODEX_BIN.",
                 "Codex CLI was not found on this machine - the model list of the ChatGPT plan comes "
                 "from Codex itself. Install it with `npm i -g @openai/codex` (on macOS you can use "
                 "`brew install codex`), then click again. If it is installed somewhere unusual, point "
-                "to it with the JAVIS_CODEX_BIN environment variable.")
+                "to it with the HANA_CODEX_BIN environment variable.")
         return localefmt.chu(
             "Có Codex CLI nhưng nó chưa trả được danh sách model. Thường là bản Codex quá "
             "cũ (`npm i -g @openai/codex@latest`), hoặc máy chưa chạy `codex login` lần nào.",
@@ -15244,7 +15252,7 @@ _SECURITY_ALERT_TEXT = {
     "login_disabled": ("Yêu cầu đăng nhập vừa bị tắt", "The login requirement was just turned off"),
     "env_account_created": ("Tài khoản admin được tạo từ biến môi trường", "Admin account created from the environment"),
     "env_account_reset": ("Tài khoản admin được đặt lại từ biến môi trường (Redeploy)", "Admin account reset from the environment (redeploy)"),
-    "env_2fa_reset": ("2FA được gỡ bằng JAVIS_RESET_2FA", "2FA removed with JAVIS_RESET_2FA"),
+    "env_2fa_reset": ("2FA được gỡ bằng HANA_RESET_2FA", "2FA removed with HANA_RESET_2FA"),
     "auth_changed_outside": ("CẢNH BÁO: file cài đặt bị sửa tài khoản từ BÊN NGOÀI Hana. Mọi phiên đã bị đăng xuất.",
                              "WARNING: the account in the settings file was changed OUTSIDE Hana. Every session was signed out."),
     "setup_blocked": ("CẢNH BÁO: có người thử tạo tài khoản mới khi mật khẩu của chủ đang bị mất. Hana đã chặn.",
@@ -17466,7 +17474,7 @@ def _render_javis_index(caps: dict) -> str:
             if p.get("loaded"):
                 stt = "chạy"
             elif p.get("gated"):
-                stt = "⚠ tắt bằng env JAVIS_ENABLE_USER_PLUGINS=false"
+                stt = "⚠ tắt bằng env HANA_ENABLE_USER_PLUGINS=false"
             elif p.get("error"):
                 stt = "⚠ lỗi"
             else:
@@ -17497,7 +17505,7 @@ def _render_javis_index(caps: dict) -> str:
         flags.append(f"- Loop tự tạm dừng (cần xem): {', '.join(paused)}")
     p_gated = [p["slug"] for p in plugins if p.get("gated")]
     if p_gated:
-        flags.append(f"- Plugin bật nhưng máy này tắt plugin người dùng (JAVIS_ENABLE_USER_PLUGINS=false): {', '.join(p_gated)}")
+        flags.append(f"- Plugin bật nhưng máy này tắt plugin người dùng (HANA_ENABLE_USER_PLUGINS=false): {', '.join(p_gated)}")
     p_err = [p["slug"] for p in plugins if p.get("error")]
     if p_err:
         flags.append(f"- Plugin lỗi nạp: {', '.join(p_err)}")
@@ -17771,19 +17779,19 @@ async def _start_scheduler():
     try:
         _env_admin = cfgmod.provision_admin_from_env()
         if _env_admin == "created":
-            print("[auth] Đã tạo tài khoản admin từ JAVIS_ADMIN_PASSWORD (env).", file=_sys.stderr)
+            print("[auth] Đã tạo tài khoản admin từ HANA_ADMIN_PASSWORD (env).", file=_sys.stderr)
             security_log.record("env_account_created", user=os.getenv("JAVIS_ADMIN_USER", "admin"), source="env")
         elif _env_admin == "reset":
-            print("[auth] JAVIS_ADMIN_PASSWORD/JAVIS_ADMIN_USER đổi so với lần trước: đã đặt lại "
+            print("[auth] HANA_ADMIN_PASSWORD/HANA_ADMIN_USER đổi so với lần trước: đã đặt lại "
                   "tài khoản admin theo env (giữ 2FA, huỷ các phiên cũ).", file=_sys.stderr)
             security_log.record("env_account_reset", user=os.getenv("JAVIS_ADMIN_USER", "admin"), source="env",
                                 detail="2FA kept, all sessions ended")
         if cfgmod.reset_2fa_from_env() == "reset":
-            print("[auth] JAVIS_RESET_2FA: đã TẮT xác thực 2 lớp và huỷ mọi phiên. Đăng nhập lại, bật 2FA mới, "
-                  "rồi xoá biến JAVIS_RESET_2FA.", file=_sys.stderr)
+            print("[auth] HANA_RESET_2FA: đã TẮT xác thực 2 lớp và huỷ mọi phiên. Đăng nhập lại, bật 2FA mới, "
+                  "rồi xoá biến HANA_RESET_2FA.", file=_sys.stderr)
             security_log.record("env_2fa_reset", source="env", detail="2FA turned off, all sessions ended")
         if str(os.getenv("JAVIS_ADMIN_PASSWORD", "") or "").strip():
-            print("[auth] Nhắc: JAVIS_ADMIN_PASSWORD vẫn nằm trong biến môi trường dạng chữ thường. Tài khoản đã "
+            print("[auth] Nhắc: HANA_ADMIN_PASSWORD vẫn nằm trong biến môi trường dạng chữ thường. Tài khoản đã "
                   "được đặt, có thể xoá biến này rồi Redeploy (tài khoản không bị ảnh hưởng).", file=_sys.stderr)
         # Mã thiết lập đã bỏ (0.64.47): dọn file .setup_token còn sót từ bản cũ, để không còn
         # một "chìa khoá" nằm trong thư mục state mà không ai dùng tới.
@@ -24036,8 +24044,8 @@ async def terminal_ws(ws: WebSocket, session: str = Query(""), brain: str = Quer
         await ws.close()
 
     if not terminal.bat():
-        await bao_loi(localefmt.chu("Terminal đang tắt trên máy này (biến môi trường JAVIS_TERMINAL=0).",
-                                    "The terminal is turned off on this machine (environment variable JAVIS_TERMINAL=0)."))
+        await bao_loi(localefmt.chu("Terminal đang tắt trên máy này (biến môi trường HANA_TERMINAL=0).",
+                                    "The terminal is turned off on this machine (environment variable HANA_TERMINAL=0)."))
         return
     try:
         phien = terminal.KHO.mo(session, _terminal_cwd(brain), cols, rows, asyncio.get_running_loop(),

@@ -2144,7 +2144,7 @@ def restore_admin_from_env() -> str:
                                 detail="account was missing; restored from environment", source="JAVIS_ADMIN_PASSWORD")
         except Exception:  # noqa: BLE001
             pass
-        print("[auth] The account was missing from settings.json; restored from JAVIS_ADMIN_PASSWORD (2FA kept).",
+        print("[auth] The account was missing from settings.json; restored from HANA_ADMIN_PASSWORD (2FA kept).",
               file=__import__('sys').stderr)
     return done
 

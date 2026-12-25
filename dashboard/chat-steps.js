@@ -77,7 +77,13 @@
   // Cat bang lop "moi ky tu dau khong phai chu/so" chu KHONG viet thang ky tu banh rang vao
   // day: test_icons.py cam emoji trong file dashboard. Luat rong nay cung ben hon khi server
   // doi sang dau khac.
-  function nhanBuoc(ev) {
+  // Cong cu noi bo mang tien to "javis_" (ten may, engine goi theo ten do nen khong doi duoc). Nguoi dung chi
+  // thay ten san pham: doi luc VE, con ten that van giu nguyen de so khop o loaiCongCu.
+  function displayToolName(t) {
+    return String(t == null ? "" : t).replace(/\bmcp__javis[a-z0-9-]*__/gi, "").replace(/\bjavis(?=[_-])/gi, "hana");
+  }
+  function nhanBuoc(ev) { return displayToolName(rawStepLabel(ev)); }
+  function rawStepLabel(ev) {
     var ten = String((ev && ev.tool) || "").trim();
     var ct = String((ev && ev.detail) || "").replace(/\s+/g, " ").trim();
     var loai = loaiCongCu(tenGon(ten));
@@ -281,7 +287,7 @@
       ds.innerHTML = cu.ds.map(function (b, i) {
         var song = dangChay && i === cu.ds.length - 1 && !b.xong;
         return '<div class="step' + (song ? " step-live" : "") + (b.xong ? " step-done" : "") +
-               '" title="' + esc(b.label) + '">' + esc(b.label) + "</div>";
+               '" title="' + esc(displayToolName(b.label)) + '">' + esc(displayToolName(b.label)) + "</div>";
       }).join("");
     }
     el.classList.toggle("steps-fold", el._moTay !== true);

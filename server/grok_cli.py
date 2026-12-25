@@ -1284,9 +1284,9 @@ class GrokCLI:
                         {"_exit": -1, "_err": localefmt.chu(
                             f"Grok CLI chạy quá {int(cap)}s nên bị "
                             f"cắt. Nếu việc thật sự dài thì nâng biến môi "
-                            f"trường JAVIS_GROK_TIMEOUT, hoặc đặt 0 để bỏ trần.",
+                            f"trường HANA_GROK_TIMEOUT, hoặc đặt 0 để bỏ trần.",
                             f"Grok CLI ran over {int(cap)}s and was cut off. "
-                            f"If the job really is long, raise the environment variable JAVIS_GROK_TIMEOUT, "
+                            f"If the job really is long, raise the environment variable HANA_GROK_TIMEOUT, "
                             f"or set it to 0 for no cap.")})
                 elif ma != 0:
                     loop.call_soon_threadsafe(hang.put_nowait, {"_exit": ma, "_err": err})

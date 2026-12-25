@@ -125,7 +125,7 @@ NOTE = claude_cli._NOTE_SANDBOX_HONG
 check("lời giải thích nói đúng thủ phạm chứ không đổ cho lượt chạy",
       "container" in NOTE and "không phải lỗi của lượt chạy" in NOTE)
 check("lời giải thích chỉ đủ HAI lối ra thật",
-      "JAVIS_CODEX_SANDBOX=off" in NOTE and "Claude" in NOTE)
+      "HANA_CODEX_SANDBOX=off" in NOTE and "Claude" in NOTE)
 check("lời giải thích không dùng em dash (luật CLAUDE.md)", "—" not in NOTE)
 
 SRC = (SERVER / "claude_cli.py").read_text(encoding="utf-8")

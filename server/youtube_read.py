@@ -1286,7 +1286,7 @@ async def tu_kiem(url: str, client: Optional[httpx.AsyncClient] = None,
         client = httpx.AsyncClient(timeout=httpx.Timeout(15.0, connect=8.0),
                                    follow_redirects=True, proxy=_proxy() or None)
     try:
-        p(f"Proxy rieng: {_proxy() or '(khong dat JAVIS_YOUTUBE_PROXY)'}")
+        p(f"Proxy rieng: {_proxy() or '(khong dat HANA_YOUTUBE_PROXY)'}")
         try:
             r = await client.get("https://ipinfo.io/json", timeout=8.0)
             j = r.json() if r.status_code == 200 else {}
@@ -1431,7 +1431,7 @@ async def tu_kiem(url: str, client: Optional[httpx.AsyncClient] = None,
         p("KET LUAN: KHONG duong nao lay duoc phu de, va video doi chung cung bi chan.")
         p("          Nhieu kha nang IP may chu bi YouTube danh dau. Doc cot reason o tren de chac.")
         p("")
-        p("Cach dut diem: dat JAVIS_YOUTUBE_PROXY=http://user:pass@host:port (proxy dan cu)")
+        p("Cach dut diem: dat HANA_YOUTUBE_PROXY=http://user:pass@host:port (proxy dan cu)")
         p("roi khoi dong lai Hana. Chi rieng luu luong YouTube di qua do.")
     p("")
     p(f"KET_LUAN={ket}")

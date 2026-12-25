@@ -48,7 +48,7 @@ async def _trong_viec_chu():
 tran, cau = asyncio.run(_trong_viec_chu())
 check("việc của chủ: 500 vòng", tran == 500, tran)
 check("câu chạm trần của chủ chỉ đúng biến và cách đi tiếp",
-      "JAVIS_MAX_TOOL_ROUNDS_CODING" in cau and "làm tiếp" in cau and "không giới hạn" in cau)
+      "HANA_MAX_TOOL_ROUNDS_CODING" in cau and "làm tiếp" in cau and "không giới hạn" in cau)
 check("sau khi bọc xong, cờ không rò sang lượt sau", engine._max_tool_rounds() == 30)
 
 

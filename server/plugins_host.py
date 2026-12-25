@@ -1488,7 +1488,7 @@ def set_enabled(slug: str, enabled: bool, vault_root: Optional[str] = None) -> d
     gated = bool(enabled and not _env_user_enabled())
     note = localefmt.chu(
         "Đã bật trong manifest NHƯNG máy này đang tắt plugin do người dùng cài bằng "
-        "JAVIS_ENABLE_USER_PLUGINS=false. Bỏ biến đó (hoặc đặt true) rồi khởi động lại để chạy.",
+        "HANA_ENABLE_USER_PLUGINS=false. Bỏ biến đó (hoặc đặt true) rồi khởi động lại để chạy.",
         "Enabled in the manifest, BUT this machine turns user-installed plugins off with "
-        "JAVIS_ENABLE_USER_PLUGINS=false. Remove it (or set it to true) and restart to run it.") if gated else ""
+        "HANA_ENABLE_USER_PLUGINS=false. Remove it (or set it to true) and restart to run it.") if gated else ""
     return {"ok": True, "source": source, "gated": gated, "note": note}

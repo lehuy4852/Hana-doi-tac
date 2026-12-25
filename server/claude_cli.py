@@ -1857,14 +1857,14 @@ _NOTE_SANDBOX_HONG = (
     "⚠ Hana tự kiểm: rào sandbox riêng của Codex (ChatGPT) KHÔNG khởi động được trong môi "
     "trường này, nên mọi lệnh đọc/ghi file của nó đều bị chặn ngay từ đầu. Đây là giới hạn của "
     "container chứ không phải lỗi của lượt chạy, và thử lại bao nhiêu lần cũng vậy. Hai lối ra: "
-    "đặt biến môi trường JAVIS_CODEX_SANDBOX=off để Codex chạy không có rào riêng (chính "
+    "đặt biến môi trường HANA_CODEX_SANDBOX=off để Codex chạy không có rào riêng (chính "
     "container vẫn là rào), hoặc chuyển việc nền này sang bộ não Claude."
 )
 _NOTE_SANDBOX_HONG_EN = (
     "⚠ Hana self-check: Codex's own sandbox (ChatGPT) CANNOT start in this "
     "environment, so every file read/write command it runs is blocked from the start. This is a limit of "
     "the container, not a failure of this run, and retrying will not change it. Two ways out: "
-    "set the environment variable JAVIS_CODEX_SANDBOX=off so Codex runs without its own sandbox (the "
+    "set the environment variable HANA_CODEX_SANDBOX=off so Codex runs without its own sandbox (the "
     "container itself is still the sandbox), or move this background work to the Claude brain."
 )
 
@@ -2293,27 +2293,27 @@ class CodexCLI:
                             if ly_do == "tool":
                                 err = localefmt.chu(
                                     f"Tool chạy quá {int(TOOL_IDLE)}s chưa xong - đã dừng để tránh treo "
-                                    f"server. (tăng JAVIS_CLAUDE_TOOL_TIMEOUT nếu tác vụ thật sự dài hơn, "
+                                    f"server. (tăng HANA_CLAUDE_TOOL_TIMEOUT nếu tác vụ thật sự dài hơn, "
                                     f"đặt 0 để bỏ hẳn trần)",
                                     f"A tool ran over {int(TOOL_IDLE)}s without finishing - stopped to avoid hanging the "
-                                    f"server. (raise JAVIS_CLAUDE_TOOL_TIMEOUT if the job really takes longer, "
+                                    f"server. (raise HANA_CLAUDE_TOOL_TIMEOUT if the job really takes longer, "
                                     f"set 0 to remove the limit)")
                             elif ly_do == "dau":
                                 err = localefmt.chu(
                                     f"Codex chưa trả lời gì sau {int(FIRST_IDLE)}s - đã dừng để tránh treo "
                                     f"server. Hay gặp khi hội thoại đã rất dài: lượt đầu phải nạp lại toàn "
                                     f"bộ ngữ cảnh nên lâu. Mở hội thoại mới thường hết ngay. "
-                                    f"(JAVIS_CLAUDE_FIRST_TIMEOUT=0 để bỏ hẳn trần này)",
+                                    f"(HANA_CLAUDE_FIRST_TIMEOUT=0 để bỏ hẳn trần này)",
                                     f"Codex had not answered after {int(FIRST_IDLE)}s - stopped to avoid hanging the "
                                     f"server. Common when the conversation is very long: the first turn must reload the whole "
                                     f"context, which is slow. A new conversation usually fixes it. "
-                                    f"(JAVIS_CLAUDE_FIRST_TIMEOUT=0 removes this limit)")
+                                    f"(HANA_CLAUDE_FIRST_TIMEOUT=0 removes this limit)")
                             else:
                                 err = localefmt.chu(
                                     f"Codex đang trả lời rồi im {int(IDLE)}s - đã dừng để tránh treo server. "
-                                    f"(JAVIS_CLAUDE_IDLE_TIMEOUT=0 để bỏ hẳn trần này)",
+                                    f"(HANA_CLAUDE_IDLE_TIMEOUT=0 để bỏ hẳn trần này)",
                                     f"Codex went silent for {int(IDLE)}s mid-answer - stopped to avoid hanging the server. "
-                                    f"(JAVIS_CLAUDE_IDLE_TIMEOUT=0 removes this limit)")
+                                    f"(HANA_CLAUDE_IDLE_TIMEOUT=0 removes this limit)")
                             asyncio.run_coroutine_threadsafe(queue.put({"__error__": err}), loop)
                             return
                         time.sleep(5)

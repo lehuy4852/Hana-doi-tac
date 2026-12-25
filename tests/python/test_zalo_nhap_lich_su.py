@@ -193,7 +193,7 @@ zc.NHAP_TOI_DA = 5000
 # ---- 4. MCP cũ không có tool lịch sử: báo rõ, không ném
 HONG["v"] = True
 r4 = asyncio.run(zc.nhap_lich_su("zalo-1"))
-check("MCP không có zalo_search_history: trả lỗi rõ ràng", not r4.get("ok") and "javis-zalo" in (r4.get("loi") or ""), r4)
+check("MCP không có zalo_search_history: trả lỗi rõ ràng", not r4.get("ok") and "Bộ kết nối Zalo" in (r4.get("loi") or ""), r4)
 HONG["v"] = False
 
 r5 = asyncio.run(zc.nhap_lich_su("khong-co"))

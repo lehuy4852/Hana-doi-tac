@@ -2580,7 +2580,7 @@
       ui.data = d;
       if (first || !document.getElementById("plCards")) buildShell();
       const gate = el.querySelector("#plGate");
-      if (gate) gate.innerHTML = (!d.user_gate) ? `<div class="pl-gate">${WARN_ICON}<b>${esc(tt("cs.pl_gate_head"))}</b>${infoBtn()}${infoBody(`${esc(tt("cs.pl_gate_a"))} <code>JAVIS_ENABLE_USER_PLUGINS=false</code> ${esc(tt("cs.pl_gate_b"))}`)}</div>` : "";
+      if (gate) gate.innerHTML = (!d.user_gate) ? `<div class="pl-gate">${WARN_ICON}<b>${esc(tt("cs.pl_gate_head"))}</b>${infoBtn()}${infoBody(`${esc(tt("cs.pl_gate_a"))} <code>HANA_ENABLE_USER_PLUGINS=false</code> ${esc(tt("cs.pl_gate_b"))}`)}</div>` : "";
       drawList();
       // The drawer shows what the server says now (a switch flipped inside it, an error that appeared).
       if (ui.openSlug && layer && layer.querySelector(".pl-drawer")) {
@@ -3327,7 +3327,7 @@
   // riêng của project (172.18.x trở đi), nên con số đó SAI với gần như mọi bản cài - điền
   // đúng theo hướng dẫn vẫn không nối được. Nay server dò cổng thật và trả về `goi_y_endpoint`.
 
-  const OL_LENH_TIM_CONG = "docker exec javis ip route | grep default";
+  const OL_LENH_TIM_CONG = "docker exec hana ip route | grep default";
 
   function olGb(n) { return (Math.round((n || 0) * 10) / 10) + " GB"; }
 

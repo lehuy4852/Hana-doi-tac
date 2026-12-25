@@ -165,7 +165,7 @@ async def main():
     c = Client(endless)
     evs = await run_case(c, env={"JAVIS_CLAUDE_BG_WAIT": "0.3"})
     check("past JAVIS_CLAUDE_BG_WAIT the turn ends and says why",
-          len(finals(evs)) == 1 and "JAVIS_CLAUDE_BG_WAIT" in streamed(evs), streamed(evs))
+          len(finals(evs)) == 1 and "HANA_CLAUDE_BG_WAIT" in streamed(evs), streamed(evs))
     # 2026-11-04: closing the process would kill the task still running (the render the owner waits for). It is kept
     # alive until the task finishes, then closed (claude_warm._linger).
     await asyncio.sleep(0.1)
@@ -181,7 +181,7 @@ async def main():
     c = Client(endless)
     evs = await run_case(c, env={"JAVIS_CLAUDE_BG_WAIT": "0"})
     check("JAVIS_CLAUDE_BG_WAIT=0: the turn ends at the first result", len(finals(evs)) == 1
-          and "JAVIS_CLAUDE_BG_WAIT" not in streamed(evs))
+          and "HANA_CLAUDE_BG_WAIT" not in streamed(evs))
 
     # 6. A failed result never waits.
     async def failed(q):

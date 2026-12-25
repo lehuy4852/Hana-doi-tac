@@ -11,6 +11,10 @@ Format: each version is a `## [x.y.z] - date` block, with changes grouped under 
 - **Posts page: posts to your Pages from Google Drive links.** Paste one Drive folder link per Page. Each sub-folder is a post, its name is when it goes out (for example `26-12 19h00`), and it holds photos or one video plus a caption file. Hana reads the folder every 15 minutes, shows a calendar by Page and posts on time. A post with no time, caption or media is not posted and shows what to fix.
 - **A Zalo group is told when a Page needs a person.** When a customer complains or asks what the assistant cannot answer, Hana sends a holding line, stops the assistant in that chat and posts to the Zalo group you pick. Turn it on in the Posts page, Zalo assistant card.
 - **The Zalo assistant manages groups.** List, add and remove members, create and delete reminders, tag everyone or chosen people.
+### Fixed
+- **Scheduled jobs always run on the brain that made them.** A schedule could run on another brain that happened to be open, so the assistant lost its Zalo tools and documents.
+- **Hana is named Hana everywhere on screen.** The line showing what an assistant is doing, the settings shown when installing on Hostinger, the forgotten-password help and the error messages no longer carry the old name.
+- **Forgotten password on a server: the help names the right variables.** The Environment box uses `HANA_ADMIN_USER` and `HANA_ADMIN_PASSWORD`. Old names already in use keep working.
 
 ## [1.0.0] - 2026-12-01
 ### Added

@@ -169,7 +169,7 @@
   function khungTat() {
     return '<div class="code-empty">' + ic("lock", { cls: "ic-xl ic-dim" }) +
       "<div><b>" + esc(window.t("term.off_title")) + "</b></div>" +
-      '<div class="code-dim">' + esc(window.t("term.off_env")) + ' <code>JAVIS_TERMINAL=0</code>. ' +
+      '<div class="code-dim">' + esc(window.t("term.off_env")) + ' <code>HANA_TERMINAL=0</code>. ' +
       esc(window.t("term.off_hint")) + "</div></div>";
   }
 

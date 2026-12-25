@@ -591,24 +591,24 @@ async def _query(cli, prompt, key: str, allow_warm: bool) -> AsyncIterator[dict]
                 if ly_do == "tool":
                     err = localefmt.chu(
                         f"Tool chạy quá {int(TOOL_IDLE)}s chưa xong - đã dừng để tránh treo server. "
-                        f"(tăng JAVIS_CLAUDE_TOOL_TIMEOUT nếu tác vụ thật sự dài hơn, đặt 0 để bỏ hẳn trần)",
+                        f"(tăng HANA_CLAUDE_TOOL_TIMEOUT nếu tác vụ thật sự dài hơn, đặt 0 để bỏ hẳn trần)",
                         f"A tool ran over {int(TOOL_IDLE)}s without finishing - stopped to avoid hanging the server. "
-                        f"(raise JAVIS_CLAUDE_TOOL_TIMEOUT if the job really takes longer, set 0 to remove the limit)")
+                        f"(raise HANA_CLAUDE_TOOL_TIMEOUT if the job really takes longer, set 0 to remove the limit)")
                 elif ly_do == "dau":
                     err = localefmt.chu(
                         f"Claude chưa trả lời gì sau {int(FIRST_IDLE)}s - đã dừng để tránh treo server. Hay gặp khi "
                         f"hội thoại đã rất dài: lượt đầu phải nạp lại toàn bộ ngữ cảnh nên lâu. Mở hội thoại mới "
-                        f"thường hết ngay. (JAVIS_CLAUDE_FIRST_TIMEOUT=0 để bỏ hẳn trần này)",
+                        f"thường hết ngay. (HANA_CLAUDE_FIRST_TIMEOUT=0 để bỏ hẳn trần này)",
                         f"Claude had not answered after {int(FIRST_IDLE)}s - stopped to avoid hanging the server. "
                         f"Common when the conversation is very long: the first turn must reload the whole context, "
                         f"which is slow. A new conversation usually fixes it. "
-                        f"(JAVIS_CLAUDE_FIRST_TIMEOUT=0 removes this limit)")
+                        f"(HANA_CLAUDE_FIRST_TIMEOUT=0 removes this limit)")
                 else:
                     err = localefmt.chu(
                         f"Claude đang trả lời rồi im {int(IDLE)}s - đã dừng để tránh treo server. "
-                        f"(JAVIS_CLAUDE_IDLE_TIMEOUT=0 để bỏ hẳn trần này)",
+                        f"(HANA_CLAUDE_IDLE_TIMEOUT=0 để bỏ hẳn trần này)",
                         f"Claude went silent for {int(IDLE)}s mid-answer - stopped to avoid hanging the server. "
-                        f"(JAVIS_CLAUDE_IDLE_TIMEOUT=0 removes this limit)")
+                        f"(HANA_CLAUDE_IDLE_TIMEOUT=0 removes this limit)")
                 try:
                     await client.interrupt()
                 except Exception:

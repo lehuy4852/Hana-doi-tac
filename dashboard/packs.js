@@ -1233,7 +1233,7 @@
         esc(tw("plzip.off_body")) + (v.zipAskedOn ? " " + esc(tw("plzip.off_zip")) : ""));
       if (k === "vault") return canh("vang", "info", esc(tw("plzip.vault_title")), esc(tw("plzip.vault_body")));
       if (k === "gate") return canh("vang", "triangle-alert", esc(tw("plzip.gate_title")),
-        tw("plzip.gate_body", { bien: "<code>JAVIS_ENABLE_USER_PLUGINS=false</code>" }));
+        tw("plzip.gate_body", { bien: "<code>HANA_ENABLE_USER_PLUGINS=false</code>" }));
       return "";
     }).join("");
 
@@ -1435,7 +1435,7 @@
       + '<div class="kho-khoi">'
       + (d.disabled
         ? '<div class="conn-guide" style="border-left:3px solid var(--warn,#e0a33e);padding-left:10px;margin-bottom:12px">'
-          + tw("store.disabled_env", { bien: '<code>JAVIS_DISABLE_PACKS</code>' }) + '</div>'
+          + tw("store.disabled_env", { bien: '<code>HANA_DISABLE_PACKS</code>' }) + '</div>'
         : "")
       + '<div id="pkKho"></div>'
       + '</div>';

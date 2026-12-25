@@ -345,14 +345,14 @@ def _cau_bao_het_gio(loi: str, giay: float) -> str:
         "Hana đặt cho một lượt, không phải lỗi của Google hay cấu hình của bạn. Các bước đã chạy xong "
         "vẫn giữ kết quả.\n\n"
         "Nhắn \"làm tiếp\" để làm nốt phần còn lại, hoặc giao việc dài như vậy thành việc nền ở trang "
-        "Việc. Trần này đến từ biến môi trường JAVIS_AGY_TIMEOUT (tính bằng giây): xoá biến đó hoặc đặt "
+        "Việc. Trần này đến từ biến môi trường HANA_AGY_TIMEOUT (tính bằng giây): xoá biến đó hoặc đặt "
         "bằng 0 để bỏ trần.\n\n"
         "_Nguyên văn:_ " + (loi or "")[:400],
         en_luot + ", so Antigravity CLI stopped it. That is the time "
         "cap Hana sets for one turn, not a Google error or your configuration. Steps that finished keep "
         "their results.\n\n"
         "Send \"continue\" to finish the rest, or give a job this long to the background queue on the "
-        "Work page. The cap comes from the environment variable JAVIS_AGY_TIMEOUT (in seconds): remove it "
+        "Work page. The cap comes from the environment variable HANA_AGY_TIMEOUT (in seconds): remove it "
         "or set it to 0 for no cap.\n\n"
         "_Raw message:_ " + (loi or "")[:400])
 
@@ -765,13 +765,13 @@ _CANH_BAO_DOC_HONG = (
     "\n\n_(Lưu ý của Hana: `agy` có thử mở file ngữ cảnh nhưng KHÔNG đọc được (thường là do mức "
     "quyền hoặc sandbox chặn), nên lượt vừa rồi trả lời mà chưa có system prompt và bộ nhớ của "
     "Hana. `agy` từ bản 1.1.1 nhận prompt qua stdin và Hana tự đo lại đường đó mỗi ngày; muốn "
-    "ép ngay thì đặt biến môi trường JAVIS_AGY_PROMPT_DAI=stdin.)_"
+    "ép ngay thì đặt biến môi trường HANA_AGY_PROMPT_DAI=stdin.)_"
 )
 _CANH_BAO_DOC_HONG_EN = (
     "\n\n_(Note from Hana: `agy` tried to open the context file but could NOT read it (usually blocked by "
     "the permission level or sandbox), so the last answer was given without Hana's system prompt and "
     "memory. `agy` 1.1.1 and later takes the prompt over stdin, and Hana re-measures that route daily; "
-    "to force it now, set the environment variable JAVIS_AGY_PROMPT_DAI=stdin.)_"
+    "to force it now, set the environment variable HANA_AGY_PROMPT_DAI=stdin.)_"
 )
 
 

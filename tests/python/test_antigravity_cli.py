@@ -1252,7 +1252,7 @@ try:
     check("the turn that hit the cap runs exactly once (running it again would redo its steps)",
           (_d_h / "dem.txt").read_text().strip() == "1", (_d_h / "dem.txt").read_text())
     check("CANARY: the message says the turn ran too long, names the cap and how to go on",
-          "15 phút" in _loi_h and "làm tiếp" in _loi_h and "JAVIS_AGY_TIMEOUT" in _loi_h, _loi_h[:300])
+          "15 phút" in _loi_h and "làm tiếp" in _loi_h and "HANA_AGY_TIMEOUT" in _loi_h, _loi_h[:300])
     check("and does not blame Google or claim retries",
           "phía Google" not in _loi_h and "thử lại" not in _loi_h, _loi_h[:300])
 finally:

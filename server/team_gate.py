@@ -434,13 +434,13 @@ def provider_support(provider: str, *, codex_sandbox: Optional[str] = "workspace
             # owner no way to keep Codex. It now names the setting that turns the sandbox back on.
             from localefmt import chu  # lazy: this module keeps its imports light
             return {"ok": False, "approved_actions": False,
-                    "reason": chu("Codex đang chạy không có sandbox riêng (JAVIS_CODEX_SANDBOX=off, mặc định của ảnh "
+                    "reason": chu("Codex đang chạy không có sandbox riêng (HANA_CODEX_SANDBOX=off, mặc định của ảnh "
                                   "Docker) nên Hana không chặn được lệnh máy của nó trước khi chạy. Muốn giữ Codex "
-                                  "trên Docker: đặt JAVIS_CODEX_SANDBOX=auto và cho container chạy được sandbox, xem "
+                                  "trên Docker: đặt HANA_CODEX_SANDBOX=auto và cho container chạy được sandbox, xem "
                                   "tài liệu Cấu hình env",
-                                  "Codex runs without its own sandbox (JAVIS_CODEX_SANDBOX=off, the Docker image "
+                                  "Codex runs without its own sandbox (HANA_CODEX_SANDBOX=off, the Docker image "
                                   "default), so Hana cannot stop its shell commands before they run. To keep Codex on "
-                                  "Docker, set JAVIS_CODEX_SANDBOX=auto and let the container run the sandbox, see the "
+                                  "Docker, set HANA_CODEX_SANDBOX=auto and let the container run the sandbox, see the "
                                   "env configuration guide")}
         return {"ok": True, "approved_actions": True, "reason": ""}
     if p in api_providers:

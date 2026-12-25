@@ -11,6 +11,10 @@ Lịch sử phiên bản Hana. Bản mới nhất ở trên cùng. Xem ngay tron
 - **Trang Đăng bài: tự đăng lên Page từ link Google Drive.** Dán link thư mục Drive cho từng Page một lần. Mỗi thư mục con là một bài, tên thư mục là ngày giờ đăng (ví dụ `26-12 19h00`), bên trong có ảnh hoặc một video kèm file caption. Hana quét 15 phút một lần, hiện lịch theo Page rồi tự đăng đúng giờ. Bài thiếu giờ, thiếu caption hoặc thiếu ảnh không bị đăng và được báo kèm cách sửa.
 - **Báo vào nhóm Zalo khi Page cần người.** Khách phàn nàn hoặc hỏi điều trợ lý không trả lời được thì Hana gửi khách câu xin chờ, dừng trợ lý ở cuộc chat đó và báo vào nhóm Zalo bạn chọn. Bật ở trang Đăng bài, thẻ Trợ lý Zalo.
 - **Trợ lý Zalo quản lý nhóm.** Xem, thêm, kích thành viên, tạo và xoá nhắc hẹn, tag tất cả hoặc từng người.
+### Sửa lỗi
+- **Việc hẹn giờ luôn chạy đúng bộ não đã tạo ra nó.** Trước đây lịch của một bộ não có thể chạy nhầm khi bạn đang mở bộ não khác, làm trợ lý mất công cụ Zalo và không đọc được tài liệu.
+- **Hana hiện đúng tên Hana ở mọi chỗ.** Dòng ghi việc trợ lý đang làm trong khung chat, bảng thông tin lúc cài trên Hostinger, lời nhắc quên mật khẩu và các câu báo lỗi không còn tên cũ.
+- **Quên mật khẩu trên máy chủ: hướng dẫn ghi đúng tên biến.** Ô Environment dùng `HANA_ADMIN_USER` và `HANA_ADMIN_PASSWORD`. Tên cũ ai đang dùng vẫn chạy.
 
 ## [1.0.0] - 2026-12-01
 ### Thêm mới

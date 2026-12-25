@@ -144,7 +144,7 @@ cfg["auth"]["env_applied"] = {"username": "admin", "salt": "s", "hash": "h"}
 c.write_settings(cfg)
 r = TestClient(main.app).post("/auth/login", data={"username": "Phong", "password": "mat-khau-sai-1"})
 check("login: an env-provisioned account's error names JAVIS_ADMIN_USER (reset renames to admin)",
-      r.status_code == 401 and "JAVIS_ADMIN_USER" in (r.json().get("error") or ""))
+      r.status_code == 401 and "HANA_ADMIN_USER" in (r.json().get("error") or ""))
 cfg["auth"].pop("env_applied")
 c.write_settings(cfg)
 main._LOGIN_FAILS.clear()

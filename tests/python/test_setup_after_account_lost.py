@@ -169,7 +169,7 @@ r = remote.post("/auth/setup", data={"username": "trolytina", "password": "stran
                 headers=via_cloudflare("203.0.113.66"))
 check("a stranger through Cloudflare cannot create an account (403)", r.status_code == 403 and not c.auth_enabled(),
       r.text)
-check("the refusal says how the owner gets back in", "JAVIS_ADMIN_PASSWORD" in r.json().get("error", ""), r.text)
+check("the refusal says how the owner gets back in", "HANA_ADMIN_PASSWORD" in r.json().get("error", ""), r.text)
 blocked = events("setup_blocked")
 check("the attempt is logged as an alert with the stranger's real address",
       blocked and blocked[0].get("ip") == "203.0.113.66" and blocked[0].get("user") == "trolytina"

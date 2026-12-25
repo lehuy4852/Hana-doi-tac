@@ -35,7 +35,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ENV_KEYS = ("JAVIS_ADMIN_PASSWORD", "JAVIS_ADMIN_USER")
+ENV_KEYS = ("JAVIS_ADMIN_PASSWORD", "JAVIS_ADMIN_USER", "HANA_ADMIN_PASSWORD", "HANA_ADMIN_USER")
 
 
 def settings_path(state_dir: str = "") -> Path:
@@ -118,8 +118,8 @@ def main(argv=None) -> int:
             if removed:
                 write_atomic(env, text)
         except Exception as e:  # noqa: BLE001 - the account is already cleared; say what is left to do
-            say(f"Chưa xoá được mật khẩu cũ trong {env} ({e}). Hãy xoá dòng JAVIS_ADMIN_PASSWORD bằng tay.",
-                f"Could not remove the old password from {env} ({e}). Delete the JAVIS_ADMIN_PASSWORD line by hand.")
+            say(f"Chưa xoá được mật khẩu cũ trong {env} ({e}). Hãy xoá dòng HANA_ADMIN_PASSWORD bằng tay.",
+                f"Could not remove the old password from {env} ({e}). Delete the HANA_ADMIN_PASSWORD line by hand.")
     say("Xong, mật khẩu cũ đã bị xoá. Mọi thiết bị đang đăng nhập bị đăng xuất.",
         "Done, the old password is gone. Every signed-in device is signed out.")
     say("Mở lại Hana rồi đặt mật khẩu mới trong vòng 24 giờ.",

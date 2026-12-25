@@ -53,6 +53,7 @@ def nhan_ngan(ten) -> str:
     m = re.match(r"^mcp__.+?__(.+)$", t)
     if m:
         t = m.group(1)
+    t = re.sub(r"^javis(?=[_-])", "hana", t, flags=re.I)   # internal tools keep their name; people see the product name
     for mau, nhan in _NHAN_LOAI:
         if mau.match(t.lower()):
             return nhan

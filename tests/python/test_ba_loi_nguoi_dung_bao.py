@@ -153,7 +153,7 @@ try:
     os.environ.pop("JAVIS_MAX_TOOL_ROUNDS", None)
     msg = engine._het_vong_msg()
     check("câu báo nêu đúng con số đang áp dụng", "30 vòng" in msg, msg[:70])
-    check("câu báo chỉ ra biến môi trường để nâng trần", "JAVIS_MAX_TOOL_ROUNDS" in msg)
+    check("câu báo chỉ ra biến môi trường để nâng trần", "HANA_MAX_TOOL_ROUNDS" in msg)
     check("câu báo gợi ý chia nhỏ yêu cầu", "chia nhỏ" in msg)
     check("câu báo nói rõ câu trả lời có thể còn dở", "còn dở" in msg)
     os.environ["JAVIS_MAX_TOOL_ROUNDS"] = "20"

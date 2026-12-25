@@ -2733,18 +2733,18 @@ def _het_vong_msg() -> str:
     if _PHIEN_CODING.get():
         return _c(f"\n\n⚠ Đã chạy hết {n} vòng gọi tool cho lượt này nên phải dừng, câu trả lời ở "
                   f"trên có thể còn dở. Cách xử lý: nhắn \"làm tiếp\" để Hana chạy nốt phần còn lại, "
-                  f"hoặc nâng trần bằng biến môi trường JAVIS_MAX_TOOL_ROUNDS_CODING (tối đa "
+                  f"hoặc nâng trần bằng biến môi trường HANA_MAX_TOOL_ROUNDS_CODING (tối đa "
                   f"{TRAN_CHU_TOI_DA}, đặt 0 là không giới hạn) rồi khởi động lại Hana.",
                   f"\n\n⚠ All {n} tool-call rounds for this turn were used, so it had to stop; the answer "
                   f"above may be incomplete. To fix: reply \"continue\" so Hana finishes the rest, or "
-                  f"raise the limit with the environment variable JAVIS_MAX_TOOL_ROUNDS_CODING (up to "
+                  f"raise the limit with the environment variable HANA_MAX_TOOL_ROUNDS_CODING (up to "
                   f"{TRAN_CHU_TOI_DA}, 0 means no limit) and restart Hana.")
     return _c(f"\n\n⚠ Đã chạy hết {n} vòng gọi tool cho lượt này nên phải dừng, câu trả lời ở "
               f"trên có thể còn dở. Cách xử lý: chia nhỏ yêu cầu thành từng bước, hoặc nâng trần "
-              f"bằng biến môi trường JAVIS_MAX_TOOL_ROUNDS (tối đa 120) rồi khởi động lại Hana.",
+              f"bằng biến môi trường HANA_MAX_TOOL_ROUNDS (tối đa 120) rồi khởi động lại Hana.",
               f"\n\n⚠ All {n} tool-call rounds for this turn were used, so it had to stop; the answer "
               f"above may be incomplete. To fix: split the request into steps, or raise the limit "
-              f"with the environment variable JAVIS_MAX_TOOL_ROUNDS (up to 120) and restart Hana.")
+              f"with the environment variable HANA_MAX_TOOL_ROUNDS (up to 120) and restart Hana.")
 
 
 class _LapGuard:
