@@ -11372,6 +11372,8 @@
     try { if (localStorage.getItem("javis_chatcol_thu") === "1") document.body.classList.add("chatcol-thu"); } catch (e) {}
     refreshEngineBanner();
     setInterval(refreshEngineBanner, 90000);
+    // Từ điển tải xong sau lần hỏi đầu thì vẽ lại, kẻo dải báo hiện nguyên mã khoá chữ.
+    window.addEventListener("javis:i18n", refreshEngineBanner);
     // Báo "chưa kết nối" mà không đưa được người ta tới chỗ kết nối thì chỉ là than phiền.
     const _eb = document.getElementById("engineBanner");
     if (_eb) _eb.addEventListener("click", () => navigateTo("models"));
