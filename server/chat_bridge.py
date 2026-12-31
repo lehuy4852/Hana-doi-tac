@@ -896,7 +896,7 @@ async def log_transcript(source: str, session: str, turns: Any, project: str = "
     return {"ok": True, "id": row["id"], "title": row.get("title") or "", "saved": saved, "skipped": skipped}
 
 
-SYNC_SCRIPT_URL = "https://raw.githubusercontent.com/lehuy4852/Hana-doi-tac/main/tools/javis-sync/javis_sync.py"
+SYNC_SCRIPT_URL = "https://raw.githubusercontent.com/lehuy4852/Hana-cai-dat/main/tools/javis-sync/javis_sync.py"
 MAX_SYNC_TOKENS = 20
 _URL_RE = re.compile(r"^https?://[A-Za-z0-9.-]+(:\d{1,5})?(/[^\s'\"]*)?$")
 

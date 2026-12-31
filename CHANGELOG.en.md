@@ -6,6 +6,11 @@ Hana version history, newest first. Read it in the app under **Settings → Upda
 
 Format: each version is a `## [x.y.z] - date` block, with changes grouped under `### Added / Fixed / Improved / Security`.
 
+## [1.3.0] - 2026-12-31
+### Security
+- **The install package no longer carries readable code.** The server part is compiled and the interface scripts are minified, so opening the package shows no readable code. Hana works as before.
+- **Updates come from a separate install repository.** The install file, version number and changelog live in the public repository `lehuy4852/Hana-cai-dat`. New install link: `https://raw.githubusercontent.com/lehuy4852/Hana-cai-dat/main/hana-hostinger.yml`. Machines already installed need nothing: Update works as before.
+
 ## [1.2.0] - 2026-12-31
 ### Added
 - **One account per staff member.** Open Advanced → Staff permissions and add a self-run staff member. They sign in at `/staff`, connect their own Zalo, create and train assistants and turn the bots on. You see each person's assistants, Zalo accounts and change history, and can remove a permission, stop the bots or lock the account at any time. Staff cannot see other brains, Pages or settings.

@@ -5,7 +5,7 @@
 1. Vào **hPanel → VPS → Trình quản lý Docker** của Hostinger. VPS cần hệ điều hành Ubuntu có Docker.
 2. Bấm **Soạn thảo** → **Soạn thảo từ URL**, dán:
    ```
-   https://raw.githubusercontent.com/lehuy4852/Hana-doi-tac/main/hana-hostinger.yml
+   https://raw.githubusercontent.com/lehuy4852/Hana-cai-dat/main/hana-hostinger.yml
    ```
 3. Để trống ô **Environment**, bấm **Triển khai**, chờ 1 đến 3 phút.
 4. Bấm **Mở** (hoặc vào `http://<IP-VPS>:7777`) và tạo tài khoản quản trị **ngay**: ai mở trước người đó tạo được.

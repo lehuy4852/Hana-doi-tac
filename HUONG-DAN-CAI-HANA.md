@@ -14,7 +14,7 @@ Mất khoảng 5 phút. Không cần biết lập trình, không cần có tên 
 2. Bấm **Soạn thảo** → chọn **Soạn thảo từ URL**, dán đường link này:
 
    ```
-   https://raw.githubusercontent.com/lehuy4852/Hana-doi-tac/main/hana-hostinger.yml
+   https://raw.githubusercontent.com/lehuy4852/Hana-cai-dat/main/hana-hostinger.yml
    ```
 
 3. Ô **Environment**: để trống.

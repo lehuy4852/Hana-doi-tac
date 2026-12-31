@@ -18315,6 +18315,30 @@ async def config():
 # HANA: kho phat hanh cua Hana. De trong = KHONG hoi ban moi, thong bao hay nhat ky tu ben ngoai.
 # Dat bien moi truong HANA_UPDATE_REPO="chu-kho/ten-kho" khi da co kho rieng.
 GITHUB_REPO = os.getenv("HANA_UPDATE_REPO", "").strip()
+# Private code (owner, 2026-12-31: stop others reading the code). GITHUB_REPO names the image (ghcr.io/<repo>); the
+# files the update panel reads (VERSION, CHANGELOG, ANNOUNCEMENTS) live in a small public repository that holds only
+# them and the install file, so the code repository itself can be private.
+def _info_repo() -> str:
+    return (os.getenv("HANA_UPDATE_INFO_REPO", "").strip()
+            or ("lehuy4852/Hana-cai-dat" if GITHUB_REPO.lower() == "lehuy4852/hana-doi-tac" else GITHUB_REPO))
+
+
+async def _ghcr_latest_tag():
+    """Highest x.y.z tag of the public image, when the update files cannot be read (None when the registry cannot)."""
+    if not GITHUB_REPO:
+        return None
+    repo = GITHUB_REPO.lower()
+    import httpx
+    async with httpx.AsyncClient(timeout=8) as client:
+        t = await client.get(f"https://ghcr.io/token?scope=repository:{repo}:pull")
+        tok = (t.json() or {}).get("token") if t.status_code == 200 else None
+        if not tok:
+            return None
+        r = await client.get(f"https://ghcr.io/v2/{repo}/tags/list?n=1000", headers={"Authorization": f"Bearer {tok}"})
+    if r.status_code != 200:
+        return None
+    tags = [x for x in ((r.json() or {}).get("tags") or []) if re.fullmatch(r"\d+\.\d+\.\d+", str(x))]
+    return max(tags, key=_ver_tuple) if tags else None
 _UPDATE_TASKS = set()   # giữ ref mạnh cho asyncio.create_task (tránh GC nuốt mất task)
 
 
@@ -18421,7 +18445,7 @@ async def _latest_remote_version(cur: str = ""):
         import httpx
         if not GITHUB_REPO:
             raise RuntimeError("chua dat kho cap nhat (HANA_UPDATE_REPO)")
-        url = f"https://raw.githubusercontent.com/{GITHUB_REPO}/main/VERSION"
+        url = f"https://raw.githubusercontent.com/{_info_repo()}/main/VERSION"
         async with httpx.AsyncClient(timeout=8) as client:
             r = await client.get(url)
             if r.status_code == 200:
@@ -18440,6 +18464,14 @@ async def _latest_remote_version(cur: str = ""):
             latest, err = top, None
     except Exception:
         pass
+    if not latest:
+        # The update files could not be read: the image's own version tags still tell.
+        try:
+            tag = await _ghcr_latest_tag()
+            if tag:
+                latest, err = tag, None
+        except Exception:
+            pass
     return latest, err
 
 
@@ -19026,7 +19058,7 @@ async def _load_community_announcements():
         import httpx
         if not GITHUB_REPO:
             raise RuntimeError("chua dat kho cap nhat (HANA_UPDATE_REPO)")
-        url = f"https://raw.githubusercontent.com/{GITHUB_REPO}/main/ANNOUNCEMENTS.json"
+        url = f"https://raw.githubusercontent.com/{_info_repo()}/main/ANNOUNCEMENTS.json"
         async with httpx.AsyncClient(timeout=8) as client:
             response = await client.get(url)
             if response.status_code == 200:
@@ -19092,7 +19124,7 @@ async def _cl_remote_releases(refresh: bool = False):
         import httpx
         if not GITHUB_REPO:
             raise RuntimeError("chua dat kho cap nhat (HANA_UPDATE_REPO)")
-        url = f"https://raw.githubusercontent.com/{GITHUB_REPO}/main/CHANGELOG.md"
+        url = f"https://raw.githubusercontent.com/{_info_repo()}/main/CHANGELOG.md"
         async with httpx.AsyncClient(timeout=8) as client:
             r = await client.get(url)
         if r.status_code == 200:
@@ -19175,7 +19207,7 @@ async def _cl_dich_remote(ma: str, refresh: bool = False) -> dict:
         import httpx
         if not GITHUB_REPO:
             raise RuntimeError("chua dat kho cap nhat (HANA_UPDATE_REPO)")
-        url = f"https://raw.githubusercontent.com/{GITHUB_REPO}/main/CHANGELOG.{ma}.md"
+        url = f"https://raw.githubusercontent.com/{_info_repo()}/main/CHANGELOG.{ma}.md"
         async with httpx.AsyncClient(timeout=8) as client:
             r = await client.get(url)
         if r.status_code == 200:

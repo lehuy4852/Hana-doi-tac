@@ -41,4 +41,4 @@ If you run Hana as a chatbot for your own customers (Telegram, Zalo, Messenger a
 
 ## Questions
 
-Open an issue at <https://github.com/lehuy4852/Hana-doi-tac/issues>. For a security problem, follow [SECURITY.md](SECURITY.md).
+Open an issue at <https://github.com/lehuy4852/Hana-cai-dat/issues>. For a security problem, follow [SECURITY.md](SECURITY.md).

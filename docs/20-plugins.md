@@ -381,7 +381,7 @@ gõ lệnh, không phải chép token. Muốn bật lúc khác thì nhắn nó "
 Cài tay (máy không nối Gate): tạo token ở trang **Tích hợp**, tab **Token API**, rồi chạy:
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/lehuy4852/Hana-doi-tac/main/tools/javis-sync/javis_sync.py
+curl -fsSLO https://raw.githubusercontent.com/lehuy4852/Hana-cai-dat/main/tools/javis-sync/javis_sync.py
 python3 javis_sync.py install --url https://<tên-miền-hana> --token jvs_...
 ```
 

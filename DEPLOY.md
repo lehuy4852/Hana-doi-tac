@@ -9,7 +9,7 @@
 Vào **hPanel → VPS → Trình quản lý Docker → Soạn thảo từ URL**, dán link rồi bấm **Triển khai**:
 
 ```
-https://raw.githubusercontent.com/lehuy4852/Hana-doi-tac/main/hana-hostinger.yml
+https://raw.githubusercontent.com/lehuy4852/Hana-cai-dat/main/hana-hostinger.yml
 ```
 
 Từng bước chi tiết: [Hướng dẫn cài Hana](HUONG-DAN-CAI-HANA.md).
@@ -19,7 +19,7 @@ Từng bước chi tiết: [Hướng dẫn cài Hana](HUONG-DAN-CAI-HANA.md).
 Máy cần có Docker. Chạy trong một thư mục trống:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/lehuy4852/Hana-doi-tac/main/hana-hostinger.yml -o docker-compose.yml
+curl -fsSL https://raw.githubusercontent.com/lehuy4852/Hana-cai-dat/main/hana-hostinger.yml -o docker-compose.yml
 docker compose up -d
 ```
 

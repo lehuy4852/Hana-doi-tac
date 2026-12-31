@@ -14,6 +14,14 @@
 # (CVE-2026-111497 Brotli RCE and 9 more). Bump together with server/node_security.py.
 FROM node:22.23.4-bookworm-slim AS node_source
 
+# Dashboard scripts minified here (docker/minify_dashboard.js), so the image does not carry readable scripts.
+FROM node:22.23.4-bookworm-slim AS web
+WORKDIR /w
+RUN npm install --no-save --silent terser@5.51.4
+COPY dashboard/ dashboard/
+COPY docker/minify_dashboard.js ./
+RUN node minify_dashboard.js dashboard
+
 # ---------- Stage 2: runtime ----------
 FROM python:3.12-slim
 
@@ -109,13 +117,13 @@ RUN pip install --no-cache-dir -r requirements.txt
 # App source.
 COPY . .
 
-# Bytecode for server/, compiled once at build time (speed review 2026-11-23). PYTHONDONTWRITEBYTECODE=1 above and the
-# read-only /app mean the running server can never write a .pyc, so without this step every start recompiled all of
-# server/ (534 modules, a 36,000-line main.py): `import main` measured 20.4 s from source against 7.2 s with bytecode
-# on a 2 vCPU machine, about 13 s of "dashboard unreachable" on every restart and update. compileall writes the files
-# whatever PYTHONDONTWRITEBYTECODE says (that switch only stops the import system writing them). The step fails the
-# build on a syntax error, and tests/python/test_image_bytecode.py fails when the step goes missing.
-RUN python -m compileall -q server
+COPY --from=web /w/dashboard/ /app/dashboard/
+
+# Compiled code only (owner, 2026-12-31: stop others reading the code). docker/build_protect.py turns every .py of
+# server/ and cli/ into a .pyc next to it and removes the .py, so the image carries no readable app source. It also
+# keeps the start fast: the read-only /app means a running server never writes bytecode itself (2026-11-23: `import
+# main` 20.4 s from source against 7.2 s with bytecode). A syntax error fails the build.
+RUN python docker/build_protect.py /app && rm -f docker/build_protect.py docker/minify_dashboard.js
 
 # Non-root runtime user. Code stays root-owned + read-only; state on volumes.
 RUN useradd -u 10001 -m -d /home/javis javis \

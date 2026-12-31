@@ -381,7 +381,7 @@ and reports back. No command to type, no token to copy. To turn it on later, tel
 Manual setup (a machine not connected to Gate): create a token on the **Integrations** page, **API tokens** tab, then:
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/lehuy4852/Hana-doi-tac/main/tools/javis-sync/javis_sync.py
+curl -fsSLO https://raw.githubusercontent.com/lehuy4852/Hana-cai-dat/main/tools/javis-sync/javis_sync.py
 python3 javis_sync.py install --url https://<your-hana-domain> --token jvs_...
 ```
 

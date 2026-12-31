@@ -157,7 +157,8 @@ def _module_server() -> set:
     `server/` nằm trên `sys.path`, và `__init__.py` là entry file hợp lệ của plugin, nên một
     gói tên `config` có thể che module thật của server ở lần import sau."""
     try:
-        return {p.stem for p in STATE_DIR.glob("*.py")}
+        # *.pyc too: the image ships compiled server modules without their .py (docker/build_protect.py).
+        return {p.stem for p in STATE_DIR.glob("*.py")} | {p.stem for p in STATE_DIR.glob("*.pyc")}
     except OSError:
         return set()
 

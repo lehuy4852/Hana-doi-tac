@@ -390,7 +390,7 @@ check("the address comes from the domain in Settings", "--url https://javis.exam
 # Hana fork: the script comes from this edition's own repository (chat_bridge.SYNC_SCRIPT_URL), never from the original
 # author's.
 check("one shell command: download the script and install",
-      cmd.startswith("curl -fsSL https://raw.githubusercontent.com/lehuy4852/Hana-doi-tac/main/tools/javis-sync/javis_sync.py -o ")
+      cmd.startswith("curl -fsSL https://raw.githubusercontent.com/lehuy4852/Hana-cai-dat/main/tools/javis-sync/javis_sync.py -o ")
       and "blogminhquy" not in cmd
       and "javis_sync.py install" in cmd and out.get("shell") == "sh", cmd)
 tok = cmd.split("--token ")[-1].strip()

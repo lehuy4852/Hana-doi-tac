@@ -117,3 +117,12 @@ desktop.ini
 # Desktop installers (packaging/) are built on Windows/macOS runners, never inside the image.
 packaging/
 dist/
+# Owner tools, benches and design notes: not part of the app.
+tools/
+pilot/
+docs/dev/
+docs/design/
+docs/handoffs/
+docs/superpowers/
+docs/webhook-platform/
+.github/

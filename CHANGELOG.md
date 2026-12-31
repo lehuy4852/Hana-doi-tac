@@ -6,6 +6,11 @@ Lịch sử phiên bản Hana. Bản mới nhất ở trên cùng. Xem ngay tron
 
 Định dạng: mỗi phiên bản là một khối `## [x.y.z] - ngày`, bên dưới nhóm thay đổi theo `### Thêm mới / Sửa lỗi / Cải thiện / Bảo mật`.
 
+## [1.3.0] - 2026-12-31
+### Bảo mật
+- **Gói cài không còn mang mã đọc được.** Phần máy chủ được biên dịch, giao diện được nén lại, nên người mở gói cài ra không đọc được mã. Hana chạy y như cũ.
+- **Cập nhật qua kho cài đặt riêng.** File cài, số phiên bản và nhật ký cập nhật nằm ở kho công khai `lehuy4852/Hana-cai-dat`. Link cài mới: `https://raw.githubusercontent.com/lehuy4852/Hana-cai-dat/main/hana-hostinger.yml`. Máy đã cài không cần làm gì, vẫn bấm Cập nhật như cũ.
+
 ## [1.2.0] - 2026-12-31
 ### Thêm mới
 - **Mỗi nhân viên một tài khoản riêng.** Vào Nâng cao → Phân quyền nhân sự → Thêm nhân viên tự chủ. Người đó đăng nhập ở `/staff`, tự nối nick Zalo, tự tạo và dạy trợ lý, tự bật bot. Bạn thấy hết trợ lý, nick Zalo và lịch sử thay đổi của từng người, bỏ được từng quyền, dừng bot hoặc khoá tài khoản bất cứ lúc nào. Nhân viên không thấy bộ não khác, Fanpage hay cài đặt.

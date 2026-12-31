@@ -1281,7 +1281,7 @@
     if (maLyDo === "watchtower_off") {
       // Short reason stays visible; the how-to folds into the (i) block (0.214.0).
       return window.t("cs.upd_wt_a") + " <b>" + window.t("cs.upd_wt_b") + "</b>" + infoBtn() + infoBody(window.t("cs.upd_wt_c")
-        + "<br><code>curl -fsSL https://raw.githubusercontent.com/lehuy4852/Hana-doi-tac/main/hana-hostinger.yml -o docker-compose.yml</code>"
+        + "<br><code>curl -fsSL https://raw.githubusercontent.com/lehuy4852/Hana-cai-dat/main/hana-hostinger.yml -o docker-compose.yml</code>"
         + "<br><code>docker compose up -d --pull always</code><br>"
         + window.t("cs.upd_wt_d")
         + "<br><code>docker compose --profile update up -d</code><br>"

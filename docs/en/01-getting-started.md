@@ -196,7 +196,7 @@ This lives under **System → Settings → Updates**. The Hana panel at the top 
 **Why one machine has the button and another does not.** Before 0.55.56 Watchtower sat inside `profiles: ["update"]`, so the habitual `docker compose up -d` **did not start it**, and the Hostinger stack shipped without it. A machine still missing the button is running from one of those older files. Fetch the new one and bring it up again, in the folder holding the compose file:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/lehuy4852/Hana-doi-tac/main/hana-hostinger.yml -o docker-compose.yml
+curl -fsSL https://raw.githubusercontent.com/lehuy4852/Hana-cai-dat/main/hana-hostinger.yml -o docker-compose.yml
 docker compose up -d --pull always
 ```
 
