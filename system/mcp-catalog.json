@@ -183,7 +183,7 @@
         "type": "qr",
         "fields": [],
         "guide": "Cần Node.js 20+. Bấm Kết nối, quét QR bằng app Zalo rồi dùng trực tiếp các tool MCP của Hana Zalo. Không còn listener/webhook/luật Zalo riêng của Hana.",
-        "guide_url": "https://hana.invalid/javis-os/blob/main/docs/12-zalo.md"
+        "guide_url": "/guide/docs/12-zalo.md"
       },
       "tool_meta": {
         "read": [

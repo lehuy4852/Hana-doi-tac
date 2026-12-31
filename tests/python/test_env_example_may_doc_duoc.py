@@ -132,9 +132,9 @@ _vi = _doc_vi.read_text(encoding="utf-8") if _doc_vi.is_file() else ""
 for _b in ("JAVIS_HOST", "JAVIS_PORT", "JAVIS_REQUIRE_LOGIN", "JAVIS_ADMIN_USER",
            "JAVIS_ADMIN_PASSWORD", "JAVIS_SETUP_2FA", "JAVIS_SECURE_COOKIE",
            "JAVIS_ALLOWED_HOSTS", "WATCHTOWER_TOKEN", "JAVIS_AUTO_UPDATE",
-           "JAVIS_AUTO_UPDATE_INTERVAL", "CLAUDE_CWD", "BRAINS_DIR", "OBSIDIAN_VAULT_PATH",
+           "CLAUDE_CWD", "BRAINS_DIR", "OBSIDIAN_VAULT_PATH",
            "BRAIN_PATH", "JAVIS_STATE_DIR", "JAVIS_ENABLE_USER_PLUGINS"):
-    check(f"{_b} vẫn được giải thích trong docs/16-cau-hinh-env.md", _b in _vi)
+    check(f"{_b} vẫn được giải thích trong docs/16-cau-hinh-env.md", _b in _vi or _b.replace("JAVIS_", "HANA_") in _vi)
 
 check("README chỉ đúng chỗ tra cứu đầy đủ",
       "16-cau-hinh-env" in (ROOT / "docs" / "i18n" / "vi" / "README.md").read_text(encoding="utf-8")

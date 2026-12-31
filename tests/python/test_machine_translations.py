@@ -34,7 +34,8 @@ _spec.loader.exec_module(ct)
 LINK = re.compile(r"\]\(([^)\s]+)\)|<img[^>]*\bsrc=\"([^\"]+)\"")
 CODE = re.compile(r"```.*?```|`[^`\n]*`", re.DOTALL)
 HEADING = re.compile(r"^#{1,6}\s+(.+?)\s*#*\s*$", re.M)
-PAIRS = {"README.md": "README.md", "QUICKSTART.md": "QUICKSTART.en.md"}
+# QUICKSTART left the pairs in 1.1.1: this edition has its own short one, not the text these were translated from.
+PAIRS = {"README.md": "README.md"}
 
 
 def slug(h: str) -> str:
@@ -61,7 +62,6 @@ langs = sorted(p.name for p in (R / "docs" / "i18n").iterdir() if p.is_dir() and
 check("there are machine-translated languages", len(langs) >= 3, str(langs))
 
 readme_en = (R / "README.md").read_text(encoding="utf-8")
-quick_en = (R / "QUICKSTART.en.md").read_text(encoding="utf-8")
 
 # Calibrate slug() on the English README, whose anchors GitHub already renders correctly.
 _bad_en = [a for a in re.findall(r"\]\(#([^)]+)\)", CODE.sub(" ", readme_en)) if a not in anchors(readme_en)]
@@ -107,8 +107,6 @@ for code in langs:
 
     check(f"README.md language bar links docs/i18n/{code}/README.md",
           f"(docs/i18n/{code}/README.md)" in readme_en)
-    check(f"QUICKSTART.en.md links docs/i18n/{code}/QUICKSTART.md",
-          f"(docs/i18n/{code}/QUICKSTART.md)" in quick_en)
 
 # Adding a language rewrites every bar; that must not mark every translation stale.
 import tempfile

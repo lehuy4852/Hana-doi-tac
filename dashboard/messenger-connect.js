@@ -57,12 +57,12 @@
   function icon(name) {
     return typeof window !== "undefined" && typeof window.ic === "function" ? window.ic(name) : "";
   }
-  // Guides on GitHub (0.436.1): the Vietnamese interface opens docs/, every other language docs/en/.
+  // Guides inside Hana (guide_pages.py): the Vietnamese interface opens docs/, every other language docs/en/.
   var GUIDE = { full: ["31-messenger.md", "31-messenger.md"], steps: ["31-messenger-tung-buoc.md", "31-messenger-step-by-step.md"] };
   function guideUrl(which) {
     var vi = typeof window !== "undefined" && window.JavisI18n && window.JavisI18n.lang() === "vi";
     var g = GUIDE[which];
-    return "https://hana.invalid/javis-os/blob/main/docs/" + (vi ? g[0] : "en/" + g[1]);
+    return "/guide/docs/" + (vi ? g[0] : "en/" + g[1]);
   }
   function guideLink(which, key) {
     return '<a class="msc-guide" href="' + esc(guideUrl(which)) + '" target="_blank" rel="noopener">' + esc(tw(key)) + " ↗</a>";

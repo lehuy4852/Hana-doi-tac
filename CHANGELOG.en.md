@@ -6,6 +6,12 @@ Hana version history, newest first. Read it in the app under **Settings → Upda
 
 Format: each version is a `## [x.y.z] - date` block, with changes grouped under `### Added / Fixed / Improved / Security`.
 
+## [1.1.1] - 2026-12-31
+### Fixed
+- **Guide buttons open.** Guide links in Hana used to lead to a page that does not exist. Guides now open inside Hana and always match the running version.
+- **Advanced commands work.** The roll-back command and the command that fetches the install file point at the Hana package. The terminal command is now `hana`; the old one keeps working.
+- **The guides use the name Hana.** The install pages are rewritten, shorter, for how Hana is installed.
+
 ## [1.1.0] - 2026-12-25
 ### Added
 - **Posts page: posts to your Pages from Google Drive links.** Paste one Drive folder link per Page. Each sub-folder is a post, its name is when it goes out (for example `26-12 19h00`), and it holds photos or one video plus a caption file. Hana reads the folder every 15 minutes, shows a calendar by Page and posts on time. A post with no time, caption or media is not posted and shows what to fix.

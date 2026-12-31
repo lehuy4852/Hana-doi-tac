@@ -154,7 +154,7 @@ def status(args) -> int:
 def profiles(args) -> int:
     d = cfgmod.danh_sach()
     if not d["profiles"]:
-        r.nhac("Chưa có hồ sơ nào. Chạy: javis login <địa-chỉ>")
+        r.nhac("Chưa có hồ sơ nào. Chạy: hana login <địa-chỉ>")
         return 1
     for ten, p in d["profiles"].items():
         dau = "*" if ten == d["default"] else " "
@@ -172,7 +172,7 @@ def task_add(args) -> int:
         r.loi(str(d.get("error") or "Không giao được việc."))
         return 1
     r.tra_loi(str(d.get("id") or ""))
-    r.trang_thai("Đã giao. Xem tiến độ: javis tasks")
+    r.trang_thai("Đã giao. Xem tiến độ: hana tasks")
     return 0
 
 
@@ -222,7 +222,7 @@ def loops(args) -> int:
     return 0
 
 
-# ---------------------------------------------------------------- javis up
+# ---------------------------------------------------------------- hana up
 
 def _dang_chay(url: str) -> bool:
     try:
@@ -236,7 +236,7 @@ def _dang_chay(url: str) -> bool:
 def _tim_javis() -> Path:
     """Tìm bản cài Hana trên máy này. Chỉ nhận chỗ có `server/main.py` THẬT.
 
-    Không đoán bừa: `javis up` mà bật nhầm thứ gì đó là kiểu hỏng khó lần nhất.
+    Không đoán bừa: `hana up` mà bật nhầm thứ gì đó là kiểu hỏng khó lần nhất.
     """
     ung_vien = []
     if os.getenv("JAVIS_HOME"):
@@ -266,9 +266,9 @@ def up(args) -> int:
         goc = _tim_javis()
         if not goc:
             r.loi("Không thấy bản cài Hana trên máy này.\n"
-                  "javis up chỉ khởi động Hana đã cài sẵn - nó KHÔNG chứa server bên trong.\n"
+                  "hana up chỉ khởi động Hana đã cài sẵn - nó KHÔNG chứa server bên trong.\n"
                   "Cách xử lý: đặt JAVIS_HOME trỏ tới thư mục Hana, hoặc chạy lệnh này từ trong "
-                  "thư mục đó, hoặc dùng `javis login <địa-chỉ>` để nối tới một Hana đang chạy "
+                  "thư mục đó, hoặc dùng `hana login <địa-chỉ>` để nối tới một Hana đang chạy "
                   "ở nơi khác.")
             return 1
         py = shutil.which("python3") or shutil.which("python") or sys.executable

@@ -18379,6 +18379,17 @@ async def _latest_remote_version(cur: str = ""):
     return latest, err
 
 
+@app.get("/guide/{name:path}")
+async def guide_page(name: str):
+    """A user guide shipped with this version, as a page (guide_pages.py). Needs a login like the rest of the app."""
+    import guide_pages
+    body = await asyncio.to_thread(guide_pages.page, name)
+    if body is None:
+        return HTMLResponse("<!doctype html><meta charset='utf-8'><p>Không có trang hướng dẫn này. / No such guide.</p>",
+                            status_code=404)
+    return HTMLResponse(body)
+
+
 @app.get("/version")
 async def version_info():
     # Store packs with a newer version (0.340.0): checked when the owner opens the dashboard (this call draws its

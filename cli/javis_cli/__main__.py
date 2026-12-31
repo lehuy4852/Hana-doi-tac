@@ -14,9 +14,9 @@ from .client import LoiJavis
 
 def _parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="javis",
+        prog="hana",
         description="Nói chuyện với Hana từ terminal. Cần một máy chủ Hana đang chạy.",
-        epilog="Gõ nhanh:  javis \"doanh thu tuần này thế nào\"")
+        epilog="Gõ nhanh:  hana \"doanh thu tuần này thế nào\"")
     p.add_argument("--profile", default="", help="hồ sơ kết nối (mặc định: hồ sơ default)")
     p.add_argument("--brain", default="", help="brain dùng cho lệnh này")
     p.add_argument("--agent", default="", metavar="SLUG",

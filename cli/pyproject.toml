@@ -22,6 +22,7 @@ Homepage = "https://hana.invalid/javis-os"
 Documentation = "https://hana.invalid/javis-os/blob/main/docs/dev/2026-08-cli-spec.md"
 
 [project.scripts]
+hana = "javis_cli.__main__:main"
 javis = "javis_cli.__main__:main"
 
 [tool.setuptools.packages.find]

@@ -54,7 +54,7 @@ check("bản thô lấy từ phản hồi lệnh TẠO", /esc\(r\.token \|\| ""\
 check("CANARY: nói thẳng là đóng trang thì không xem lại được",
   khoiTao.includes("cs.ac_tk_new_hd") && /không xem lại được/.test(VI["cs.ac_tk_new_hd"] || ""));
 check("có nút copy vì token dài, gõ tay là chép sai", /id="tkCopy"/.test(khoiTao));
-check("chỉ đường luôn cho người dùng dán vào máy kia", /javis login /.test(khoiTao));
+check("chỉ đường luôn cho người dùng dán vào máy kia", /hana login /.test(khoiTao));
 
 // Danh sách token KHÔNG có bản thô - máy chủ chỉ trả tên, tiền tố, phạm vi, mốc dùng. UI mà
 // đọc t.token ở đây là hiện "undefined" cho mọi token cũ và người dùng tưởng token hỏng.
@@ -138,7 +138,7 @@ check("tài liệu CLI chỉ đúng trang Tích hợp", /Tích hợp\*?\*?\s*(>|
 // ============================================================
 // 7. Có đường sang tài liệu, và đường đó phải còn thật
 // ============================================================
-// Người dùng cầm chuỗi `jvs_...` trong tay mà không biết bước kế tiếp là `pip install javis-cli`
+// Người dùng cầm chuỗi `jvs_...` trong tay mà không biết bước kế tiếp là cài CLI
 // thì token vừa tạo thành rác. Link chết cũng hỏng im lặng như vậy: đổi tên file tài liệu thì
 // trang vẫn vẽ ra bình thường, chỉ có người bấm mới lãnh 404. Nên soi cả hai đầu.
 const LINKS = [
@@ -146,12 +146,13 @@ const LINKS = [
   ["docs/14-bao-mat-tai-khoan.md", "tài liệu bảo mật"],
 ];
 for (const [f, ten] of LINKS) {
-  check(`thẻ Token API có link tới ${ten}`, CON.includes("/blob/main/" + f));
+  check(`thẻ Token API có link tới ${ten}`, CON.includes('"/guide/' + f + '"'));
   check(`CANARY: ${ten} còn tồn tại đúng đường đó`, fs.existsSync(path.join(ROOT, f)));
 }
 check("link mở tab mới, không cuốn người dùng ra khỏi dashboard",
   /24-cli-terminal\.md" target="_blank" rel="noopener"/.test(CON));
-check("lúc token vừa hiện thì chỉ luôn cách cài CLI", /pip install javis-cli/.test(khoiTao));
+// 1.1.1: the CLI is not on PyPI under this edition, so the panel links the guide instead of a pip line that fails.
+check("lúc token vừa hiện thì chỉ luôn cách cài CLI", khoiTao.includes("/guide/docs/24-cli-terminal.md") && !/pip install/.test(khoiTao));
 check("khối link có kiểu riêng", /\.tk-docs \{/.test(CSS));
 
 console.log("");

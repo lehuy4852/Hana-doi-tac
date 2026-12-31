@@ -13,7 +13,7 @@ class Client:
         if not url:
             raise LoiJavis(
                 "Chưa biết Hana của bạn ở đâu.\n"
-                "Chạy:  javis login <địa-chỉ>      ví dụ: javis login https://javis.example.com\n"
+                "Chạy:  hana login <địa-chỉ>      ví dụ: hana login https://hana.example.com\n"
                 "Hoặc đặt biến môi trường JAVIS_URL.")
         self.url = url.rstrip("/")
         self.token = token or ""
@@ -32,7 +32,7 @@ class Client:
         if r.status_code == 401:
             raise LoiJavis(
                 "Máy chủ từ chối: token thiếu hoặc đã bị thu hồi.\n"
-                "Tạo token mới ở dashboard (Tích hợp > Token API) rồi chạy lại `javis login`.")
+                "Tạo token mới ở dashboard (Tích hợp > Token API) rồi chạy lại `hana login`.")
         if r.status_code == 403:
             raise LoiJavis("Máy chủ từ chối: token này không có quyền cho lệnh đó.")
         if r.status_code == 429:

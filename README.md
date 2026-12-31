@@ -15,7 +15,7 @@ Hana biến Claude, ChatGPT, Gemini thành một đội trợ lý AI chạy trê
 Cài lên VPS Hostinger qua Trình quản lý Docker, dán đường link:
 
 ```
-https://raw.githubusercontent.com/lehuy4852/hana-app/main/hana-hostinger.yml
+https://raw.githubusercontent.com/lehuy4852/Hana-doi-tac/main/hana-hostinger.yml
 ```
 
 Các bước chi tiết: **[Hướng dẫn cài Hana](HUONG-DAN-CAI-HANA.md)**. Không cần tên miền lúc cài, gắn tên miền sau ngay trong app.

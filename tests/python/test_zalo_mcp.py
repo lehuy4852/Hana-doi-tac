@@ -73,12 +73,11 @@ check("hai plugin Zalo cũ đã được gỡ",
       and not (ROOT / "system/plugins/zalo-send/plugin.py").exists()
       and not (ROOT / "system/plugins/zalo-send/plugin.yaml").exists())
 
-guide_url = "https://hana.invalid/javis-os/blob/main/docs/12-zalo.md"
-check("catalog trỏ nút hướng dẫn đến doc GitHub", zalo["auth"]["guide_url"] == guide_url)
-check("doc nêu đủ mười một tool và link repo javis-zalo",
+guide_url = "/guide/docs/12-zalo.md"
+check("catalog trỏ nút hướng dẫn đến trang hướng dẫn trong Hana", zalo["auth"]["guide_url"] == guide_url)
+check("doc nêu đủ mười một tool và thư viện zca-js",
       all(name in doc for name in expected_read | {"zalo_mark_read", "zalo_send_message", "zalo_review_join_requests"})
-      # docs/ is still pre-rebrand (docs stage comes later): docs/12-zalo.md keeps the original repository link.
-      and "https://github.com/blogminhquy/javis-zalo" in doc)
+      and "https://github.com/RFS-ADRENO/zca-js" in doc)
 check("prompt cho gửi trực tiếp, không phụ thuộc listener/tool cũ",
       "do NOT demand a listener be" in prompt
       and 'do NOT check any "currently listening"' in prompt

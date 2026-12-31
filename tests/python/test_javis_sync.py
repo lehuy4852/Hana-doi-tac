@@ -387,11 +387,11 @@ txt, err = setup({})
 out = json.loads(txt) if not err else {}
 cmd = out.get("command", "")
 check("the address comes from the domain in Settings", "--url https://javis.example.com " in cmd, txt[:300])
-# Hana fork: the script address is the placeholder host until the fork has its own download location
-# (chat_bridge.SYNC_SCRIPT_URL); it must no longer point at the original author's repository.
+# Hana fork: the script comes from this edition's own repository (chat_bridge.SYNC_SCRIPT_URL), never from the original
+# author's.
 check("one shell command: download the script and install",
-      cmd.startswith("curl -fsSL https://hana.invalid/raw/javis-os/main/tools/javis-sync/javis_sync.py -o ")
-      and "githubusercontent" not in cmd and "blogminhquy" not in cmd
+      cmd.startswith("curl -fsSL https://raw.githubusercontent.com/lehuy4852/Hana-doi-tac/main/tools/javis-sync/javis_sync.py -o ")
+      and "blogminhquy" not in cmd
       and "javis_sync.py install" in cmd and out.get("shell") == "sh", cmd)
 tok = cmd.split("--token ")[-1].strip()
 check("the token is a sync token named after the outside AI", [t["name"] for t in main.cfgmod.list_api_tokens()

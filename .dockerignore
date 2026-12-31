@@ -26,6 +26,8 @@ videos/
 # Test không chạy trong image. Từ 0.9.242 chúng nằm gọn ở tests/ nên loại được bằng một dòng;
 # trước đó chúng rải trong server/ và dashboard/ nên không có cách nào loại mà không đụng nguồn.
 tests/
+# Translated front pages of the repository. Nobody opens them inside the app (guide_pages.py serves docs/ and docs/en/).
+docs/i18n/
 
 # Dữ liệu brain
 Brain Default/

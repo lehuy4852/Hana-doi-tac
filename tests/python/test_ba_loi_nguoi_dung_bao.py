@@ -195,7 +195,7 @@ check("cả ba vòng tool đều gắn phanh kẹt vòng lặp",
       esrc.count("guard = _LapGuard()") == 3, esrc.count("guard = _LapGuard()"))
 
 check("biến mới có trong tài liệu env",
-      "JAVIS_MAX_TOOL_ROUNDS" in (ROOT / "docs" / "16-cau-hinh-env.md").read_text(encoding="utf-8"))
+      "HANA_MAX_TOOL_ROUNDS" in (ROOT / "docs" / "16-cau-hinh-env.md").read_text(encoding="utf-8"))
 
 if fails:
     print("\nFAIL - test_ba_loi_nguoi_dung_bao: " + str(len(fails)) + " lỗi: " + ", ".join(fails))

@@ -237,13 +237,6 @@ check("get-javis.sh only replaces the app bundle, never ~/JavisOS (the brain)",
       'rm -rf "${DEST}/JAVIS OS.app"' in gsh and not any("rm -rf" in ln and "JavisOS" in ln and ".app" not in ln
                                                          for ln in gsh.splitlines()))
 check("get-javis.sh is executable", os.access(GET_SH, os.X_OK))
-# QUICKSTART*.md are docs and are still pre-rebrand (docs stage comes later): they keep the original one-liners.
-raw = "https://raw.githubusercontent.com/blogminhquy/javis-os/main/"
-for doc in ("QUICKSTART.md", "QUICKSTART.en.md"):
-    d = (ROOT / doc).read_text(encoding="utf-8")
-    check(f"{doc} gives the Windows one-liner", f"irm {raw}packaging/windows/get-javis.ps1 | iex" in d)
-    check(f"{doc} gives the macOS one-liner", f"curl -fsSL {raw}packaging/macos/get-javis.sh | bash" in d)
-
 # ---- the .app bundle actually assembles ----
 dist = ROOT / "dist" / "dmg-stage"
 if shutil.which("bash") and os.name != "nt":
@@ -458,24 +451,18 @@ check("the code signing policy carries the SignPath wording, the team roles and 
       and "Committers and reviewers" in policy and "Approvers" in policy and "## Privacy policy" in policy
       and "will not transfer any information to other networked systems unless specifically requested" in policy)
 check("the privacy policy says what Hana fetches on its own, auto-updates included",
-      "pypi.org" in privacy and "raw.githubusercontent.com" in privacy and "JAVIS_CLAUDE_AUTO_UPDATE=0" in privacy
-      and "JAVIS_AGY_AUTO_UPDATE=0" in privacy)
+      "pypi.org" in privacy and "raw.githubusercontent.com" in privacy and "HANA_CLAUDE_AUTO_UPDATE=0" in privacy
+      and "HANA_AGY_AUTO_UPDATE=0" in privacy)
 check("the privacy policy names switches that exist",
       '_ENV = "JAVIS_CLAUDE_AUTO_UPDATE"' in (ROOT / "server" / "claude_update.py").read_text(encoding="utf-8")
       and '"JAVIS_AGY_AUTO_UPDATE"' in (ROOT / "server" / "agy_update.py").read_text(encoding="utf-8"))
-for doc, target in (("README.md", "docs/code-signing-policy.md"), ("QUICKSTART.en.md", "docs/code-signing-policy.md"),
-                    ("QUICKSTART.md", "docs/code-signing-policy.md"),
-                    ("docs/i18n/vi/README.md", "../../code-signing-policy.md")):
+for doc, target in (("README.md", "docs/code-signing-policy.md"), ("docs/i18n/vi/README.md", "../../code-signing-policy.md")):
     d = (ROOT / doc).read_text(encoding="utf-8")
     check(f"{doc} links the page under the name 'Code signing policy' (home and download pages must)",
           f"[Code signing policy]({target})" in d)
 for f in (ROOT / "docs" / "code-signing-policy.md", ROOT / "PRIVACY.md"):
     t = f.read_text(encoding="utf-8")
     check(f"{f.name} has no em/en dash", "\u2014" not in t and "\u2013" not in t)
-for doc in ("QUICKSTART.md", "QUICKSTART.en.md"):
-    s = (ROOT / doc).read_text(encoding="utf-8")
-    check(f"{doc} links the Windows installer", base + "JavisOS-Setup.exe" in s)
-    check(f"{doc} links the macOS installer", base + "JavisOS-macOS.dmg" in s)
 
 # ---- repo rule: no long dashes ----
 for f in (ISS, BOOT_PS1, OPEN_VBS, LAUNCHER, BOOT_SH, BUILD_DMG, WF, PUBLISH, PK / "make_icons.py", PK / "check_brains.py"):

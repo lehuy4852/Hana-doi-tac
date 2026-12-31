@@ -6,6 +6,12 @@ Lịch sử phiên bản Hana. Bản mới nhất ở trên cùng. Xem ngay tron
 
 Định dạng: mỗi phiên bản là một khối `## [x.y.z] - ngày`, bên dưới nhóm thay đổi theo `### Thêm mới / Sửa lỗi / Cải thiện / Bảo mật`.
 
+## [1.1.1] - 2026-12-31
+### Sửa lỗi
+- **Nút Hướng dẫn mở được.** Các link hướng dẫn trong Hana trước đây dẫn tới trang không tồn tại. Giờ hướng dẫn mở ngay trong Hana và luôn khớp với phiên bản đang chạy.
+- **Lệnh nâng cao chạy được.** Lệnh lùi phiên bản và lệnh lấy lại file cài trỏ đúng gói Hana. Lệnh gõ trong terminal nay là `hana`; lệnh cũ vẫn chạy.
+- **Bộ hướng dẫn dùng đúng tên Hana.** Phần cài đặt được viết lại gọn theo đúng cách cài Hana.
+
 ## [1.1.0] - 2026-12-25
 ### Thêm mới
 - **Trang Đăng bài: tự đăng lên Page từ link Google Drive.** Dán link thư mục Drive cho từng Page một lần. Mỗi thư mục con là một bài, tên thư mục là ngày giờ đăng (ví dụ `26-12 19h00`), bên trong có ảnh hoặc một video kèm file caption. Hana quét 15 phút một lần, hiện lịch theo Page rồi tự đăng đúng giờ. Bài thiếu giờ, thiếu caption hoặc thiếu ảnh không bị đăng và được báo kèm cách sửa.

@@ -220,11 +220,5 @@ check("the pull and the pip install go through the owner",
       "$AS_OWNER git pull --ff-only" in UPDATE and "$AS_OWNER ./.venv/bin/pip install -r requirements.txt" in UPDATE)
 check("the restart of the service itself stays with root", '$SUDO systemctl restart "$NAME"' in UPDATE)
 
-# ---- 4. the docs say it ----
-for name in ("DEPLOY.md", "DEPLOY.en.md"):
-    doc = (ROOT / name).read_text(encoding="utf-8")
-    check(f"{name} explains the root install and its three options",
-          all(k in doc for k in ("JAVIS_USER", "JAVIS_INSTALL_DIR", "JAVIS_RUN_AS_ROOT=1", "su - javis -c")))
-
 print("\n" + ("GREEN" if not _fails else f"RED: {len(_fails)} failed"))
 raise SystemExit(1 if _fails else 0)
