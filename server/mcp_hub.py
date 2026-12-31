@@ -2270,6 +2270,7 @@ async def discover_all(mode="full", vault_root=None, include_plugins=True, inclu
     # thường xuyên, và mỗi lần trượt trên loop là mọi request khác của dashboard phải chờ
     # (chủ repo 23/09: đổi trợ lý giữa lúc Gemini đang chạy thì màn hình đứng yên).
     conns = await asyncio.to_thread(mcp_store.resolved, enabled_only=True)
+    conns = [c for c in conns if not mcp_store.staff_team_of(c)]   # a staff Zalo serves only that person's bots
     bo_qua = set()
     raw_tools, raw_route = await mcp_client.discover_resolved(conns, bo_qua=bo_qua)
 

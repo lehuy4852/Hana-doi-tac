@@ -48,8 +48,9 @@ expected_read = {
     "zalo_search_threads", "zalo_view_media", "zalo_search_history", "zalo_get_group_joins",
     "zalo_list_join_requests", "zalo_get_labels",
     "zalo_list_group_members", "zalo_list_reminders",   # v1.15.0
+    "zalo_get_polls",   # v1.17.0
 }
-check("catalog lists all eleven read tools", set(zalo["tool_meta"]["read"]) == expected_read)
+check("catalog lists all twelve read tools", set(zalo["tool_meta"]["read"]) == expected_read)
 check("mark-read là ghi và send-message là nguy hiểm",
       mcp_catalog.classify(zalo, "zalo_mark_read") == "write"
       and mcp_catalog.classify(zalo, "zalo_send_message") == "danger")

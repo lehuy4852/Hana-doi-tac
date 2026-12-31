@@ -6,6 +6,12 @@ Lịch sử phiên bản Hana. Bản mới nhất ở trên cùng. Xem ngay tron
 
 Định dạng: mỗi phiên bản là một khối `## [x.y.z] - ngày`, bên dưới nhóm thay đổi theo `### Thêm mới / Sửa lỗi / Cải thiện / Bảo mật`.
 
+## [1.2.0] - 2026-12-31
+### Thêm mới
+- **Mỗi nhân viên một tài khoản riêng.** Vào Nâng cao → Phân quyền nhân sự → Thêm nhân viên tự chủ. Người đó đăng nhập ở `/staff`, tự nối nick Zalo, tự tạo và dạy trợ lý, tự bật bot. Bạn thấy hết trợ lý, nick Zalo và lịch sử thay đổi của từng người, bỏ được từng quyền, dừng bot hoặc khoá tài khoản bất cứ lúc nào. Nhân viên không thấy bộ não khác, Fanpage hay cài đặt.
+- **Trợ lý Zalo đọc được bình chọn trong nhóm.** Hỏi là biết ai chọn lựa chọn nào và ai chưa chọn.
+- **Chi phí theo từng trợ lý.** Trang Mức dùng cho biết mỗi trợ lý dùng bao nhiêu.
+
 ## [1.1.1] - 2026-12-31
 ### Sửa lỗi
 - **Nút Hướng dẫn mở được.** Các link hướng dẫn trong Hana trước đây dẫn tới trang không tồn tại. Giờ hướng dẫn mở ngay trong Hana và luôn khớp với phiên bản đang chạy.

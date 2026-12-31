@@ -6,6 +6,12 @@ Hana version history, newest first. Read it in the app under **Settings → Upda
 
 Format: each version is a `## [x.y.z] - date` block, with changes grouped under `### Added / Fixed / Improved / Security`.
 
+## [1.2.0] - 2026-12-31
+### Added
+- **One account per staff member.** Open Advanced → Staff permissions and add a self-run staff member. They sign in at `/staff`, connect their own Zalo, create and train assistants and turn the bots on. You see each person's assistants, Zalo accounts and change history, and can remove a permission, stop the bots or lock the account at any time. Staff cannot see other brains, Pages or settings.
+- **The Zalo assistant reads group polls.** Ask who chose which option and who has not voted.
+- **Cost by assistant.** The Usage page shows how much each assistant uses.
+
 ## [1.1.1] - 2026-12-31
 ### Fixed
 - **Guide buttons open.** Guide links in Hana used to lead to a page that does not exist. Guides now open inside Hana and always match the running version.

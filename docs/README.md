@@ -59,6 +59,7 @@ Thanh điều hướng của dashboard gom **19 trang** thành **5 nhóm**: Bộ
 ### Tài khoản, thương hiệu, cấu hình (nhóm Hệ thống)
 - [10 - Models & engine](10-models-va-engine.md) - đổi bộ não giữa Claude Code, ChatGPT/Codex, Antigravity CLI, OpenRouter, OpenAI, Gemini, Anthropic, Groq, Ollama mà không mất chức năng; mức suy nghĩ, model việc nền.
 - [14 - Bảo mật & tài khoản](14-bao-mat-tai-khoan.md) - đăng nhập bắt buộc, mật khẩu, rate-limit, mã hoá khoá bí mật.
+- [38 - Phân quyền nhân sự](38-phan-quyen-nhan-su.md) - mỗi nhân viên một tài khoản riêng: tự nối Zalo, tự dạy trợ lý, chủ khoá được bất cứ lúc nào.
 - [15 - Thương hiệu & tên miền riêng](15-thuong-hieu-ten-mien.md) - đổi logo/avatar, trỏ tên miền và bật HTTPS.
 - [16 - Cấu hình .env](16-cau-hinh-env.md) - tham chiếu mọi biến môi trường.
 - [23 - Mức dùng: token & chi phí](23-muc-dung-token.md) - Hana tự đo token vào/ra theo ngày, theo nhà cung cấp, theo nguồn.

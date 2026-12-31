@@ -1016,7 +1016,7 @@ def create_bot(data: dict) -> tuple[Optional[str], str]:
         d = _load()
         bot = {
             "id": "bot_" + uuid.uuid4().hex[:10],
-            "slug": _slugify(name),
+            "slug": _slugify(data.get("slug") or name),
             "name": name,
             "icon": _clean_icon(data.get("icon")) or "headset",
             "enabled": False,

@@ -59,6 +59,7 @@ The dashboard's navigation rail groups **19 pages** into **5 groups**: Brain · 
 ### Accounts, branding, configuration (the System group)
 - [10 - Models and engines](10-models-and-engines.md) - switching the brain between Claude Code, ChatGPT/Codex, Antigravity CLI, OpenRouter, OpenAI, Gemini, Anthropic, Groq and Ollama without losing capability; thinking levels, the background work model.
 - [14 - Security and accounts](14-security-and-accounts.md) - forced login, passwords, rate limiting, secret-key encryption.
+- [38 - Staff permissions](38-staff-accounts.md) - one account per person: they connect Zalo and train their own assistants, the owner can lock it at any time.
 - [15 - Branding and custom domains](15-branding-and-domains.md) - changing the logo and avatar, pointing a domain and enabling HTTPS.
 - [16 - .env configuration](16-env-configuration.md) - a reference for every environment variable.
 - [23 - Usage: tokens and cost](23-usage-and-cost.md) - Hana measuring input and output tokens by day, by provider and by source.

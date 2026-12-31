@@ -231,6 +231,7 @@ Notes and polls need the `javis.zalo` pack. It has five tools that every brain c
 | `zalo_create_note` | Create a group note, can be pinned | Dangerous (Full power level) |
 | `zalo_create_reminder` | A reminder shown inside Zalo, with a time and repeat (daily, weekly, monthly) | Dangerous (Full power level) |
 | `zalo_create_poll` | A poll for the group: multiple answers, anonymous, closing time | Dangerous (Full power level) |
+| `zalo_get_polls` | Read a group's polls: the question, each option, who chose which, who has not voted (Hana Zalo 1.17.0 and later) | Read |
 
 Just say it in chat, for example "message the Sales group and tag @minhquy: meeting at 9am" or "create a poll in the Hana class group: what for lunch".
 

@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Huấn luyện trợ lý</title>
+<link rel="icon" href="/brand-logo">
+<style>
+  :root { --bg:#f6f4ef; --card:#fff; --ink:#1f2328; --mute:#6b7280; --line:#e5e1d8; --pri:#5b4bc4; --pri2:#ece9fb;
+          --ok:#15803d; --bad:#b91c1c; --warm:#fbf3ea; --warmline:#e9c9a6; --r:14px; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.55 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background:var(--bg); color:var(--ink); }
+  [hidden] { display:none !important; }
+  header { display:flex; align-items:center; gap:12px; padding:12px 20px; background:var(--card); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; }
+  header img { width:32px; height:32px; border-radius:9px; }
+  .t { font-weight:700; font-size:15px; } .s { color:var(--mute); font-size:12.5px; }
+  .badge { background:var(--pri2); color:var(--pri); border-radius:99px; padding:3px 10px; font-weight:600; font-size:12px; }
+  .sp { flex:1; }
+  button { font:inherit; font-weight:600; border:0; border-radius:10px; padding:8px 14px; cursor:pointer; background:var(--pri); color:#fff; }
+  button.ghost { background:var(--pri2); color:var(--pri); } button.del { background:#fde8e8; color:var(--bad); }
+  button.sm { padding:5px 10px; font-size:12.5px; } button:disabled { opacity:.55; cursor:default; }
+  input, textarea, select { width:100%; font:inherit; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); }
+  textarea { min-height:340px; resize:vertical; line-height:1.55; } textarea.short { min-height:180px; }
+  label { display:block; font-weight:600; font-size:13px; margin:12px 0 4px; }
+
+  .wrap { display:grid; grid-template-columns:270px 1fr; gap:16px; padding:16px; max-width:1320px; margin:0 auto; align-items:start; }
+  @media (max-width:860px) { .wrap { grid-template-columns:1fr; } }
+  .side { background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:12px; position:sticky; top:72px; }
+  .side h4 { margin:6px 6px 8px; font-size:11.5px; color:var(--mute); letter-spacing:.4px; text-transform:uppercase; }
+  .as { display:flex; gap:10px; align-items:center; padding:10px; border-radius:10px; border:1px solid transparent; margin-bottom:6px; cursor:pointer; width:100%; background:none; color:var(--ink); text-align:left; font-weight:400; }
+  .as:hover { background:#faf8f4; } .as.on { background:var(--warm); border-color:var(--warmline); }
+  .av { width:36px; height:36px; border-radius:50%; display:grid; place-items:center; font-size:17px; background:#fff4d6; flex:none; font-weight:700; }
+  .av.p { background:var(--pri2); color:var(--pri); font-size:15px; }
+  .as .n { font-weight:600; font-size:13.5px; line-height:1.3; } .as .m { font-size:12px; color:var(--mute); }
+  .dot { width:8px; height:8px; border-radius:50%; display:inline-block; margin-right:5px; background:#9ca3af; }
+  .dot.on { background:var(--ok); } .dot.err { background:var(--bad); }
+
+  .main { background:var(--card); border:1px solid var(--line); border-radius:var(--r); overflow:hidden; min-height:560px; }
+  .tabs { display:flex; gap:4px; padding:10px 12px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  .tabs button { background:none; color:#444; padding:7px 10px; border-radius:9px; font-size:13.5px; }
+  .tabs button[aria-selected="true"] { background:var(--pri); color:#fff; }
+  .tabs .soon { font-size:10.5px; font-weight:700; background:#f3f4f6; color:#6b7280; border-radius:99px; padding:0 6px; margin-left:4px; }
+  .tabs button[aria-selected="true"] .soon { background:rgba(255,255,255,.25); color:#fff; }
+  .panel { padding:18px 22px; }
+  .panel h2 { margin:0 0 4px; font-size:17px; } .hint { color:var(--mute); font-size:13.5px; margin:0 0 14px; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:12px; }
+  .msg { font-size:13.5px; margin-top:8px; min-height:1.2em; } .msg.ok { color:var(--ok); } .msg.bad { color:var(--bad); }
+  .list { display:flex; flex-direction:column; gap:8px; }
+  .item { display:flex; align-items:center; gap:10px; padding:10px 12px; border:1px solid var(--line); border-radius:10px; }
+  .item .n { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .item a { color:var(--pri); }
+  .empty { color:var(--mute); font-size:14px; padding:6px 0; }
+  .sub { margin-top:26px; padding-top:18px; border-top:1px dashed var(--line); }
+  .soonbox { margin:40px auto; max-width:460px; text-align:center; color:var(--mute); }
+  .soonbox .ic { font-size:34px; } .soonbox b { color:var(--ink); display:block; margin:8px 0 4px; font-size:15px; }
+  .chat { display:flex; flex-direction:column; gap:10px; min-height:280px; padding:6px 0; }
+  .b { padding:10px 14px; border-radius:14px; max-width:78%; white-space:pre-wrap; }
+  .b.me { align-self:flex-end; background:var(--pri); color:#fff; } .b.bot { align-self:flex-start; background:#f3f1ec; }
+  .b.note { align-self:center; background:transparent; color:var(--mute); font-size:13px; text-align:center; }
+  .warnbar { background:#fff7ed; color:#9a3412; border:1px solid #fed7aa; border-radius:10px; padding:9px 12px; font-size:13px; margin-bottom:14px; }
+
+  .ib { display:grid; grid-template-columns:300px 1fr; min-height:600px; }
+  @media (max-width:980px) { .ib { grid-template-columns:1fr; } }
+  .il { border-right:1px solid var(--line); max-height:680px; overflow:auto; }
+  .il .f { display:flex; gap:6px; padding:10px; border-bottom:1px solid var(--line); position:sticky; top:0; background:#fff; }
+  .ci { padding:10px 12px; border-bottom:1px solid #f0ede6; display:flex; gap:10px; cursor:pointer; width:100%; background:none; color:var(--ink); text-align:left; font-weight:400; border-radius:0; }
+  .ci:hover { background:#faf8f4; } .ci.on { background:#f4f2fd; }
+  .ci .n { font-weight:600; font-size:13px; } .ci .pv { font-size:12px; color:var(--mute); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:190px; }
+  .ci .r { margin-left:auto; text-align:right; font-size:11.5px; color:var(--mute); white-space:nowrap; }
+  .cnt { background:var(--pri); color:#fff; border-radius:99px; padding:0 6px; font-size:11px; }
+  .tag { font-size:11px; border-radius:6px; padding:1px 6px; font-weight:600; display:inline-block; margin-top:3px; }
+  .tag.ai { background:#e0f2fe; color:#0369a1; } .tag.wait { background:#fef3c7; color:#b45309; } .tag.hu { background:#fde8e8; color:#b91c1c; }
+  .cv { display:flex; flex-direction:column; min-height:600px; }
+  .ch { display:flex; align-items:center; gap:10px; padding:10px 16px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  .msgs { flex:1; padding:14px 18px; display:flex; flex-direction:column; gap:10px; background:#fbfaf7; overflow:auto; max-height:520px; }
+  .m1 { max-width:72%; padding:9px 12px; border-radius:12px; background:#fff; border:1px solid var(--line); align-self:flex-start; white-space:pre-wrap; }
+  .m2 { max-width:72%; padding:9px 12px; border-radius:12px; background:#ece9fb; align-self:flex-end; white-space:pre-wrap; }
+  .m3 { max-width:72%; padding:9px 12px; border-radius:12px; background:#dcfce7; align-self:flex-end; white-space:pre-wrap; }
+  .meta { font-size:11.5px; color:var(--mute); margin-top:3px; } .acts { display:flex; gap:6px; margin-top:6px; justify-content:flex-end; }
+  .comp { display:flex; gap:8px; padding:12px 16px; border-top:1px solid var(--line); }
+  table.tb { width:100%; border-collapse:collapse; } .tb th, .tb td { text-align:left; padding:9px 10px; border-bottom:1px solid #efece5; font-size:13.5px; vertical-align:middle; }
+  .tb th { color:var(--mute); font-size:12px; font-weight:600; }
+  .sw { position:relative; width:40px; height:22px; display:inline-block; } .sw input { opacity:0; width:0; height:0; }
+  .sw span { position:absolute; inset:0; background:#d1d5db; border-radius:99px; cursor:pointer; transition:.15s; }
+  .sw span::after { content:""; position:absolute; top:3px; left:3px; width:16px; height:16px; border-radius:50%; background:#fff; transition:.15s; }
+  .sw input:checked + span { background:var(--pri); } .sw input:checked + span::after { left:21px; }
+  .modes { display:grid; gap:8px; margin-bottom:14px; }
+  .mode { display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border:1px solid var(--line); border-radius:10px; cursor:pointer; font-weight:400; margin:0; }
+  .mode input { width:auto; margin-top:3px; } .mode.on { border-color:var(--pri); background:#f7f5ff; } .mode b { display:block; }
+  .pill { white-space:nowrap; border-radius:99px; padding:2px 9px; font-size:12px; font-weight:600; } .pill.on { background:#dcfce7; color:var(--ok); } .pill.off { background:#f3f4f6; color:#6b7280; }
+  .days { display:flex; gap:6px; flex-wrap:wrap; } .days label { margin:0; font-weight:500; display:flex; gap:4px; align-items:center; border:1px solid var(--line); border-radius:8px; padding:5px 9px; }
+  .days input, .chk input { width:auto; }
+  .chk { display:flex; flex-direction:column; gap:4px; max-height:200px; overflow:auto; border:1px solid var(--line); border-radius:10px; padding:8px; }
+  .chk label { margin:0; font-weight:400; display:flex; gap:8px; align-items:center; }
+  .card2 { border:1px solid var(--line); border-radius:10px; padding:10px 12px; background:#fff; margin-top:8px; }
+  .card2 .k { font-size:12px; color:var(--mute); }
+  .nav { display:flex; align-items:center; gap:10px; width:100%; text-align:left; padding:10px 12px; border-radius:10px; background:none; color:var(--ink); font-weight:500; margin-bottom:4px; }
+  .nav:hover { background:#faf8f4; } .nav.on { background:var(--warm); font-weight:700; } .nav .ic { font-size:18px; width:24px; text-align:center; }
+  .nav .c { margin-left:auto; font-size:12px; color:var(--mute); font-weight:600; }
+  @media (max-width:860px) { #sideSelf { display:flex; gap:6px; overflow-x:auto; padding:8px; position:static; min-width:0; } #sideSelf .nav { width:auto; flex:none; margin:0; padding:8px 12px; white-space:nowrap; } #sideSelf .nav .ic { width:auto; } .wrap { grid-template-columns:minmax(0,1fr); padding:10px; } }
+  .pickrow { display:flex; align-items:center; gap:10px; padding:12px 16px; border-bottom:1px solid var(--line); flex-wrap:wrap; } .pickrow select { width:auto; min-width:220px; }
+  .qr { text-align:center; } .qr img { width:240px; height:240px; image-rendering:pixelated; border:1px solid var(--line); border-radius:12px; padding:8px; background:#fff; }
+  .login { max-width:380px; margin:10vh auto; background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:22px; }
+</style>
+</head>
+<body>
+<header id="hdr" hidden>
+  <img src="/brand-logo" alt="">
+  <div><div class="t">Huấn luyện trợ lý</div><div class="s" id="who"></div></div>
+  <span class="badge" id="role" hidden>Trưởng team</span>
+  <div class="sp"></div>
+  <button class="ghost" id="logout">Đăng xuất</button>
+</header>
+
+<div class="login" id="loginBox" hidden>
+  <h2 style="margin:0 0 4px">Đăng nhập nhân sự</h2>
+  <p class="hint">Dùng tài khoản chủ Hana cấp cho bạn.</p>
+  <form id="loginForm">
+    <label for="u">Tên đăng nhập</label><input id="u" autocomplete="username" autocapitalize="none" required>
+    <label for="p">Mật khẩu</label><input id="p" type="password" autocomplete="current-password" required>
+    <div class="row"><button type="submit" id="loginBtn">Đăng nhập</button></div>
+    <div class="msg" id="loginMsg"></div>
+  </form>
+</div>
+
+<div class="wrap" id="app" hidden>
+  <aside class="side" id="sideSelf" hidden>
+    <button class="nav" data-nav="zalo"><span class="ic">📱</span>Zalo của tôi<span class="c" id="nZalo"></span></button>
+    <button class="nav" data-nav="agents"><span class="ic">🤖</span>Trợ lý của tôi<span class="c" id="nBots"></span></button>
+    <button class="nav" data-nav="train"><span class="ic">🎓</span>Huấn luyện</button>
+    <button class="nav" data-nav="bot"><span class="ic">⚡</span>Bật bot</button>
+    <button class="nav" data-nav="inbox"><span class="ic">💬</span>Tin nhắn khách</button>
+    <button class="nav" data-nav="schedule"><span class="ic">🗓️</span>Lịch gửi tin</button>
+    <button class="nav" data-nav="history"><span class="ic">🕘</span>Lịch sử</button>
+  </aside>
+  <aside class="side" id="sideTeam">
+    <h4 id="botsHead">Trợ lý của team</h4>
+    <div id="botList"></div>
+    <div class="msg" id="botMsg"></div>
+    <h4 id="teamHead" style="margin-top:16px">Team</h4>
+    <div id="memberList"></div>
+  </aside>
+
+  <section class="main" id="work" hidden>
+    <div class="pickrow" id="pickRow" hidden><b>Trợ lý</b><select id="pick" aria-label="Chọn trợ lý"></select><span class="pill off" id="pickState"></span></div>
+    <div class="tabs" role="tablist" id="tabBar">
+      <button role="tab" data-tab="botset" data-self="1">Nick và quyền</button>
+      <button role="tab" data-tab="inbox" data-perm="inbox">Hộp thư</button>
+      <button role="tab" data-tab="train" data-perm="chat_train">Chat huấn luyện</button>
+      <button role="tab" data-tab="groups" data-perm="groups">Nhóm trực</button>
+      <button role="tab" data-tab="prompt" data-perm="teach">Lời dặn</button>
+      <button role="tab" data-tab="docs" data-perm="teach">Tài liệu</button>
+      <button role="tab" data-tab="schedule" data-perm="schedule|send_now">Lịch gửi tin</button>
+      <button role="tab" data-tab="try">Chat thử</button>
+      <button role="tab" data-tab="history" data-lead="1">Lịch sử</button>
+    </div>
+
+    <section class="panel" data-panel="zalo" hidden>
+      <h2>Zalo của tôi</h2>
+      <p class="hint">Nối nick Zalo bằng cách quét mã, giống đăng nhập Zalo trên máy tính. Mỗi nick chạy được một bot.</p>
+      <div class="list" id="zlList"></div>
+      <div class="row"><button id="zlNew">+ Nối nick Zalo</button></div>
+      <div class="card2 qr" id="zlQr" hidden>
+        <img id="zlImg" alt="Mã QR đăng nhập Zalo" hidden>
+        <p id="zlTxt">Đang tạo mã...</p>
+        <p class="hint">Trên điện thoại: mở <b>Zalo</b> → biểu tượng <b>quét mã</b> ở góc trên → quét mã này → bấm <b>Đăng nhập</b>.</p>
+        <button class="ghost sm" id="zlCancel">Huỷ</button>
+      </div>
+      <div class="msg" id="zlMsg"></div>
+    </section>
+    <section class="panel" data-panel="agents" hidden>
+      <h2>Trợ lý của tôi</h2>
+      <p class="hint">Mỗi trợ lý có lời dặn và tài liệu riêng. Trợ lý mới luôn ở trạng thái tắt, bạn dạy xong rồi mới bật.</p>
+      <div class="list" id="agList"></div>
+      <div class="row"><button id="agNew">+ Tạo trợ lý</button></div>
+      <div class="card2" id="agForm" hidden>
+        <label for="agName">Tên trợ lý</label><input id="agName" maxlength="60" placeholder="Ví dụ: Tư vấn tuyển sinh lớp 1">
+        <label for="agPrompt">Lời dặn</label><textarea id="agPrompt" class="short"></textarea>
+        <div class="row"><button id="agSave">Tạo trợ lý</button><button class="ghost" id="agCancel">Huỷ</button></div>
+      </div>
+      <div class="msg" id="agMsg"></div>
+    </section>
+    <section class="panel" data-panel="botset" hidden>
+      <h2>Bật bot</h2>
+      <p class="hint">Chọn nick Zalo và quyền, rồi bật. Bot trả lời ai thì chọn ở thẻ <b>Nhóm trực</b> bên cạnh.</p>
+      <label for="bsAcc">Bot dùng nick Zalo nào</label><select id="bsAcc" style="max-width:360px"></select>
+      <label>Bot được làm gì</label><div class="modes" id="bsLevels"></div>
+      <div class="row"><label class="sw" style="margin:0"><input type="checkbox" id="bsOn"><span></span></label><b id="bsOnTxt"></b></div>
+      <div class="msg" id="bsMsg"></div>
+    </section>
+
+    <section class="panel" data-panel="inbox" hidden style="padding:0">
+      <div class="ib"><div class="il"><div class="f"><input id="ibQ" placeholder="Tìm phụ huynh, nhóm..."><button class="ghost sm" id="ibFind">Tìm</button></div><div id="ibList"></div></div>
+      <div class="cv"><div class="ch" id="ibHead"><span class="s">Chọn một cuộc chat bên trái để xem.</span></div>
+        <div class="msgs" id="ibMsgs"></div>
+        <div class="comp" id="ibComp" hidden><input id="ibText" placeholder="Trả lời dưới tên nick Zalo của bot..."><button id="ibSend">Gửi</button></div>
+      </div></div>
+    </section>
+    <section class="panel" data-panel="train" hidden>
+      <h2>Chat huấn luyện</h2>
+      <p class="hint">Dạy trợ lý bằng lời, ví dụ "Từ tháng 1 học phí lớp 5 là 1,3 triệu" hay "Thứ 6 nào cũng 19h gửi link học vào nhóm 5A". Trợ lý đề xuất thay đổi, bạn bấm <b>Áp dụng</b> thì mới lưu.</p>
+      <div class="chat" id="trChat"></div>
+      <div class="row"><input id="trText" placeholder="Nhắn để dạy trợ lý..." style="flex:1"><button id="trSend">Gửi</button></div>
+    </section>
+    <section class="panel" data-panel="groups" hidden>
+      <h2>Bot trả lời ai</h2>
+      <p class="hint">Chọn bot được trả lời ở đâu. Lưu là bot dùng ngay.</p>
+      <div class="modes" id="grModes">
+        <label class="mode"><input type="radio" name="aud" value="auto"><div><b>Tự động hoá tất cả</b><span class="s">Mọi cuộc chat trên nick; trong nhóm bot tự quyết nói hay im.</span></div></label>
+        <label class="mode"><input type="radio" name="aud" value="all"><div><b>Mọi cuộc chat trên nick</b><span class="s">Nhắn riêng và mọi nhóm bot có mặt.</span></div></label>
+        <label class="mode"><input type="radio" name="aud" value="nhom"><div><b>Ai nhắn riêng cũng được, nhóm thì tôi chọn</b><span class="s">Bot im ở nhóm chưa bật.</span></div></label>
+        <label class="mode"><input type="radio" name="aud" value="chon"><div><b>Chỉ người và nhóm tôi chọn</b><span class="s">Bot im với mọi cuộc chat khác.</span></div></label>
+      </div>
+      <div id="grRw"><label>Trong nhóm, bot lên tiếng khi nào</label>
+        <div class="days"><label><input type="radio" name="rw" value="mention"> Chỉ khi được tag</label><label><input type="radio" name="rw" value="always"> Mọi tin</label></div></div>
+      <div class="row"><input id="grQ" placeholder="Tìm nhóm hoặc người..." style="flex:1"><button class="ghost sm" id="grFind">Tìm</button></div>
+      <table class="tb" style="margin-top:8px"><thead><tr><th>Nhóm / người</th><th>Loại</th><th>Trực</th></tr></thead><tbody id="grList"></tbody></table>
+      <div class="row"><button id="grSave">Lưu</button></div>
+      <div class="msg" id="grMsg"></div>
+    </section>
+    <section class="panel" data-panel="schedule" hidden>
+      <h2>Lịch gửi tin</h2>
+      <p class="hint">Trợ lý gửi đúng nguyên văn nội dung bạn viết, vào đúng nhóm hoặc người đã chọn (tối đa 10 nơi mỗi lịch).</p>
+      <table class="tb"><thead><tr><th>Khi nào</th><th>Gửi tới</th><th>Nội dung</th><th>Người tạo</th><th>Trạng thái</th><th></th></tr></thead><tbody id="scList"></tbody></table>
+      <div class="row"><button id="scNew" data-perm2="schedule">+ Tạo lịch gửi tin</button><button class="ghost" id="scNow" data-perm2="send_now">Gửi ngay một thông báo</button></div>
+      <div class="card2" id="scForm" hidden>
+        <div class="k" id="scFormHead">Lịch mới</div>
+        <label>Nội dung tin nhắn</label><textarea id="scText" class="short" style="min-height:110px" placeholder="Kính gửi quý phụ huynh, tối nay 19h30 lớp học online, link: ..."></textarea>
+        <label>Gửi tới (bot đang có các cuộc chat này)</label><div class="chk" id="scTargets"></div>
+        <div id="scWhen"><label>Khi nào</label>
+          <div class="days"><label><input type="radio" name="sck" value="weekly" checked> Hằng tuần</label><label><input type="radio" name="sck" value="once"> Một lần</label></div>
+          <div id="scWeekly"><label>Các thứ</label><div class="days" id="scDays"></div><label>Giờ gửi</label><input type="time" id="scTime" value="19:00" style="max-width:160px"></div>
+          <div id="scOnce" hidden><label>Ngày giờ gửi</label><input type="datetime-local" id="scAt" style="max-width:260px"></div>
+        </div>
+        <div class="row"><button id="scSave">Lưu lịch</button><button class="ghost" id="scCancel">Huỷ</button></div>
+      </div>
+      <div class="msg" id="scMsg"></div>
+      <h2 style="margin-top:22px">Nhật ký đã gửi</h2>
+      <table class="tb"><thead><tr><th>Lúc</th><th>Gửi tới</th><th>Kết quả</th></tr></thead><tbody id="scLog"></tbody></table>
+    </section>
+    <section class="panel" data-panel="history" hidden>
+      <h2>Lịch sử thay đổi của team</h2>
+      <p class="hint">Ai trong team đã sửa gì, lúc nào. Lời dặn cũ được giữ bản sao, cần khôi phục thì báo chủ Hana.</p>
+      <table class="tb"><thead><tr><th>Lúc</th><th>Ai</th><th>Việc</th><th>Chi tiết</th></tr></thead><tbody id="hsList"></tbody></table>
+    </section>
+
+    <section class="panel" data-panel="prompt" hidden>
+      <h2 id="promptHead">Lời dặn cho trợ lý</h2>
+      <p class="hint">Dặn trợ lý như dặn một nhân viên mới: xưng hô thế nào, trả lời ra sao, việc gì không được hứa, khi nào báo người thật. Bấm Lưu là trợ lý dùng ngay ở tin nhắn sau.</p>
+      <div class="warnbar" id="promptWarn" hidden></div>
+      <textarea id="prompt" spellcheck="false"></textarea>
+      <div class="row"><button id="savePrompt">Lưu lời dặn</button></div>
+      <div class="msg" id="promptMsg"></div>
+    </section>
+
+    <section class="panel" data-panel="docs" hidden>
+      <h2>Tài liệu trợ lý đọc</h2>
+      <p class="hint">Học phí, lịch học, chương trình, câu khách hay hỏi... Mỗi chủ đề một tài liệu cho dễ sửa.</p>
+      <div class="list" id="docList"></div>
+      <div class="row"><button class="ghost" id="newDoc">+ Thêm tài liệu</button><button class="ghost" id="upDoc" hidden>Tải file từ máy</button><input type="file" id="upDocFile" accept=".docx,.xlsx,.pdf,.txt,.csv" hidden></div>
+      <div id="docEdit" hidden>
+        <label for="docTitle">Tên tài liệu</label><input id="docTitle" placeholder="Ví dụ: Học phí năm học 2026-2027">
+        <label for="docBody">Nội dung</label><textarea id="docBody" class="short"></textarea>
+        <div class="row"><button id="saveDoc">Lưu tài liệu</button><button class="ghost" id="cancelDoc">Huỷ</button></div>
+      </div>
+      <div class="msg" id="docMsg"></div>
+      <div class="sub">
+        <h2>Thông báo tạm thời</h2>
+        <p class="hint">Thông tin chỉ đúng trong một thời gian (nghỉ lễ, đổi lịch, khuyến mãi). Hết ngày, trợ lý tự thôi dùng.</p>
+        <div class="list" id="ntList"></div>
+        <div class="row" style="align-items:flex-end">
+          <div style="flex:1;min-width:180px"><label for="ntTitle">Tiêu đề</label><input id="ntTitle" placeholder="Ví dụ: Nghỉ lễ thứ 6"></div>
+          <div style="width:170px"><label for="ntUntil">Đến hết ngày</label><input type="date" id="ntUntil"></div>
+        </div>
+        <label for="ntBody">Nội dung</label><textarea id="ntBody" class="short" style="min-height:90px" placeholder="Thứ 6 ngày 4/12 trung tâm nghỉ lễ, học bù Chủ nhật 6/12."></textarea>
+        <div class="row"><button id="ntAdd">Thêm thông báo</button></div>
+        <div class="msg" id="ntMsg"></div>
+      </div>
+      <div class="sub">
+        <h2>Link Google Docs / Google Sheets</h2>
+        <p class="hint">File phải chia sẻ ở chế độ "Bất kỳ ai có đường liên kết - Người xem". Sửa file trên Google thì khoảng 5 phút sau trợ lý dùng bản mới.</p>
+        <div class="list" id="linkList"></div>
+        <div class="row" style="align-items:flex-end">
+          <div style="flex:2;min-width:220px"><label for="linkUrl">Dán link</label><input id="linkUrl" placeholder="https://docs.google.com/..."></div>
+          <div style="flex:1;min-width:160px"><label for="linkLabel">Tên gợi nhớ</label><input id="linkLabel" placeholder="Ví dụ: Bảng học phí"></div>
+          <button id="addLink">Thêm link</button>
+        </div>
+        <div class="msg" id="linkMsg"></div>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="try" hidden>
+      <h2>Chat thử</h2>
+      <p class="hint">Đóng vai phụ huynh nhắn thử. Tin thử không gửi cho ai và không lưu vào hộp thư.</p>
+      <div class="chat" id="chat"></div>
+      <div class="row"><input id="tryText" placeholder="Ví dụ: Học phí lớp 5 bao nhiêu ạ?" style="flex:1"><button id="trySend">Gửi</button></div>
+    </section>
+  </section>
+</div>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  let BOT = "", editing = "", ME = null, BOTS = [], CONV = 0, TRAIN = [], TARGETS = [], SCHED = [], SC_EDIT = "", SC_NOW = false;
+
+  async function api(path, opts) {
+    opts = opts || {};
+    let body;
+    if (opts.body) body = opts.body;
+    else if (opts.form) { body = new FormData(); for (const k in opts.form) body.append(k, opts.form[k]); }
+    const r = await fetch(path, { method: body ? "POST" : "GET", body, credentials: "same-origin" });
+    let d = {};
+    try { d = await r.json(); } catch (e) {}
+    if (r.status === 401 && d.staff_login) { showLogin(); throw new Error("login"); }
+    if (!r.ok || d.ok === false) throw new Error(d.error || ("Lỗi " + r.status));
+    return d;
+  }
+  function say(id, text, ok) { const el = $(id); el.textContent = text || ""; el.className = "msg " + (ok ? "ok" : ok === false ? "bad" : ""); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+  const CH = { zalo: "Zalo", zalo_personal: "Zalo", zalo_oa: "Zalo OA", messenger: "Fanpage", telegram: "Telegram" };
+
+  function showLogin() { $("hdr").hidden = true; $("app").hidden = true; $("loginBox").hidden = false; }
+  $("loginForm").onsubmit = async (ev) => {
+    ev.preventDefault();
+    $("loginBtn").disabled = true; say("loginMsg", "Đang đăng nhập...");
+    try { await api("/staff/login", { form: { username: $("u").value, password: $("p").value } }); $("p").value = ""; say("loginMsg", ""); start(); }
+    catch (e) { if (e.message !== "login") say("loginMsg", e.message, false); }
+    $("loginBtn").disabled = false;
+  };
+  $("logout").onclick = async () => { try { await api("/staff/logout", { form: {} }); } catch (e) {} showLogin(); };
+
+  function openTab(key) {
+    document.querySelectorAll("[data-tab]").forEach((x) => x.setAttribute("aria-selected", String(x.dataset.tab === key)));
+    document.querySelectorAll("[data-panel]").forEach((p) => { p.hidden = p.dataset.panel !== key; });
+    if (key === "history" && ME && ME.self) { loadHistory().catch(() => {}); return; }
+    if (!BOT) return;
+    const L = { inbox: loadInbox, groups: loadGroups, schedule: loadSchedules, history: loadHistory, docs: loadNotices };
+    if (L[key]) L[key]().catch((e) => { if (e.message !== "login") console.warn(e); });
+  }
+  document.querySelectorAll("[data-tab]").forEach((b) => { b.onclick = () => openTab(b.dataset.tab); });
+
+  async function start() {
+    try { ME = await api("/staff/me"); } catch (e) { if (e.message !== "login") showLogin(); return; }
+    $("loginBox").hidden = true; $("hdr").hidden = false; $("app").hidden = false;
+    $("who").textContent = [ME.name || ME.user, ME.self ? "" : ME.team, ME.brain_label ? "Bộ não " + ME.brain_label : ""].filter(Boolean).join(" · ");
+    $("role").hidden = ME.role !== "lead" || !!ME.self;
+    // Tabs follow what the owner ticked (the server refuses the same things on its side).
+    const perms = new Set(ME.perms || []);
+    document.querySelectorAll("[data-tab]").forEach((b) => {
+      const need = b.dataset.perm, lead = b.dataset.lead;
+      b.hidden = (need && !need.split("|").some((p) => perms.has(p))) || (lead && ME.role !== "lead") || !!b.dataset.self;
+    });
+    $("sideSelf").hidden = !ME.self; $("sideTeam").hidden = !!ME.self; $("upDoc").hidden = !ME.self;
+    if (ME.self) return startSelf();
+    $("botsHead").textContent = ME.team ? "Trợ lý của " + ME.team : "Trợ lý";
+    $("teamHead").textContent = ME.team || "Team";
+    $("teamHead").hidden = !ME.team;
+    $("memberList").innerHTML = (ME.members || []).map((m) => `<div class="as" style="cursor:default">
+        <div class="av p">${esc((m.name || "?").trim().charAt(0).toUpperCase())}</div>
+        <div><div class="n">${esc(m.name)}${m.you ? " (bạn)" : ""}</div><div class="m">${m.disabled ? "đang khoá" : (m.role === "lead" ? "Trưởng team" : "Thành viên")}</div></div></div>`).join("");
+    const d = await api("/staff/bots");
+    BOTS = d.bots || [];
+    if (!BOTS.length) { say("botMsg", ME.team ? "Team chưa được giao bot nào. Nhờ chủ Hana giao bot cho team." : "Chưa có trợ lý nào.", false); $("work").hidden = true; renderBots(); return; }
+    renderBots();
+    loadBot(BOTS[0].id);
+  }
+
+  // ---- A person's own area (staff_self.py): own Zalo, own assistants, own bot switches. ----
+  const SELF_NAV = { zalo: { tabs: ["zalo"], perm: "zalo" }, agents: { tabs: ["agents"], perm: "agents" },
+    train: { tabs: ["train", "prompt", "docs", "try"], perm: "chat_train|teach", bot: 1 },
+    bot: { tabs: ["botset", "groups"], perm: "bots|groups", bot: 1 }, inbox: { tabs: ["inbox"], perm: "inbox", bot: 1 },
+    schedule: { tabs: ["schedule"], perm: "schedule|send_now", bot: 1 }, history: { tabs: ["history"], perm: "" } };
+  const TAB_PERM = { train: "chat_train", prompt: "teach", docs: "teach", botset: "bots", groups: "groups" };
+  const LEVEL_TXT = { read_docs: "Trả lời theo lời dặn, tự tìm và mở tài liệu của trợ lý. Nên chọn mức này.",
+    suggest: "Chỉ trả lời theo lời dặn và đoạn tài liệu khớp sẵn, không tự tìm thêm." };
+  const PROMPT_SAMPLE = "Bạn là trợ lý tư vấn của trung tâm. Xưng em, gọi phụ huynh là anh/chị.\n\nViệc của bạn:\n- Trả lời câu hỏi về lớp học, lịch học, học phí theo tài liệu.\n- Hỏi tên bé, lớp đang học và số điện thoại khi phụ huynh muốn đăng ký.\n\nKhông được:\n- Tự hứa giảm giá hay báo số không có trong tài liệu.\n- Không biết thì nói sẽ nhờ giáo viên trả lời lại.";
+  let SELF = { zalo: [], bots: [], levels: [] }, NAV = "", QR_SID = "", QR_T = 0;
+  const can = (need) => !need || need.split("|").some((p) => (ME.perms || []).includes(p));
+
+  async function startSelf() {
+    document.querySelectorAll("[data-nav]").forEach((b) => { b.hidden = !can(SELF_NAV[b.dataset.nav].perm); b.onclick = () => go(b.dataset.nav); });
+    $("work").hidden = false;
+    await reloadSelf();
+    if (NAV && !can(SELF_NAV[NAV].perm)) NAV = "";
+    const want = NAV || (!SELF.zalo.length ? "zalo" : !SELF.bots.length ? "agents" : "train");
+    go(can(SELF_NAV[want].perm) ? want : Object.keys(SELF_NAV).find((k) => can(SELF_NAV[k].perm)));
+  }
+  async function reloadSelf() {
+    const [d, b] = await Promise.all([api("/staff/self"), api("/staff/bots")]);
+    SELF = d; BOTS = b.bots || [];
+    if (!BOTS.find((x) => x.id === BOT)) BOT = "";
+    $("nZalo").textContent = SELF.zalo.length || ""; $("nBots").textContent = SELF.bots.length || "";
+    $("pick").innerHTML = SELF.bots.map((x) => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("");
+    if (BOT) $("pick").value = BOT;
+    renderZalo(); renderAgents(); renderBotSet();
+  }
+  function selfBot() { return SELF.bots.find((x) => x.id === BOT); }
+  function pill(b) { return !b.enabled ? ["off", "Đang tắt"] : b.state === "error" ? ["off", "Lỗi kết nối"] : ["on", "Đang trực"]; }
+
+  function go(nav, tab) {
+    if (nav !== "zalo") stopQr();
+    const n = SELF_NAV[nav]; NAV = nav;
+    document.querySelectorAll("[data-nav]").forEach((b) => b.classList.toggle("on", b.dataset.nav === nav));
+    $("tabBar").hidden = n.tabs.length < 2;
+    document.querySelectorAll("[data-tab]").forEach((b) => { b.hidden = !n.tabs.includes(b.dataset.tab) || !can(TAB_PERM[b.dataset.tab]); });
+    if (n.bot && !SELF.bots.length) {
+      go(can("agents") ? "agents" : "history");
+      say("agMsg", "Bạn chưa có trợ lý nào. Tạo một trợ lý trước đã.", false);
+      return;
+    }
+    $("pickRow").hidden = !n.bot;
+    const first = tab || n.tabs.find((x) => can(TAB_PERM[x]));
+    if (!n.bot) { openTab(first); return; }
+    document.querySelectorAll("[data-tab]").forEach((x) => x.setAttribute("aria-selected", String(x.dataset.tab === first)));
+    loadBot(BOT || SELF.bots[0].id);
+  }
+  $("pick").onchange = () => loadBot($("pick").value);
+
+  function renderZalo() {
+    $("zlList").innerHTML = SELF.zalo.length ? SELF.zalo.map((z) => `<div class="item"><span class="n">📱 <b>${esc(z.label)}</b>
+        <span class="s">${z.error ? "Lỗi: " + esc(z.error) : z.bot ? "bot: " + esc(z.bot) : "chưa gắn bot"}</span></span>
+      <button class="ghost sm" data-zre="${esc(z.id)}">Quét lại</button><button class="del sm" data-zdel="${esc(z.id)}">Ngắt</button></div>`).join("")
+      : `<div class="empty">Chưa có nick Zalo nào.</div>`;
+    $("zlNew").disabled = SELF.zalo.length >= (SELF.max_zalo || 5);
+    document.querySelectorAll("[data-zre]").forEach((b) => b.onclick = () => openQr(b.dataset.zre));
+    document.querySelectorAll("[data-zdel]").forEach((b) => b.onclick = async () => {
+      if (!confirm("Ngắt nick Zalo này? Bot đang dùng nick sẽ dừng. Muốn dùng lại thì phải quét mã lần nữa.")) return;
+      say("zlMsg", "Đang ngắt...");
+      try { await api("/staff/self/zalo/delete", { form: { id: b.dataset.zdel } }); await reloadSelf(); say("zlMsg", "Đã ngắt nick.", true); }
+      catch (e) { say("zlMsg", e.message, false); }
+    });
+  }
+  function stopQr() {
+    clearTimeout(QR_T); $("zlQr").hidden = true;
+    if (QR_SID) { const f = new FormData(); f.append("sid", QR_SID); fetch("/staff/self/zalo/cancel", { method: "POST", body: f, credentials: "same-origin" }).catch(() => {}); QR_SID = ""; }
+  }
+  async function openQr(replace) {
+    stopQr(); say("zlMsg", ""); $("zlQr").hidden = false; $("zlImg").hidden = true; $("zlTxt").textContent = "Đang tạo mã, chờ vài giây...";
+    try { QR_SID = (await api("/staff/self/zalo/start", { form: { replace: replace || "" } })).sid; pollQr(QR_SID); }
+    catch (e) { $("zlQr").hidden = true; say("zlMsg", e.message, false); }
+  }
+  async function pollQr(sid) {
+    if (sid !== QR_SID) return;
+    let s;
+    try { s = await api("/staff/self/zalo/status?sid=" + encodeURIComponent(sid)); }
+    catch (e) { if (sid !== QR_SID) return; QR_SID = ""; $("zlQr").hidden = true; say("zlMsg", e.message, false); return; }
+    if (sid !== QR_SID) return;
+    if (s.qr) { $("zlImg").src = s.qr; $("zlImg").hidden = false; $("zlTxt").textContent = "Quét mã bằng nick Zalo muốn nối."; }
+    if (s.state === "done") { QR_SID = ""; $("zlQr").hidden = true; await reloadSelf(); say("zlMsg", "Đã nối nick " + (s.label || "Zalo") + ".", true); return; }
+    if (s.state === "error") { QR_SID = ""; $("zlQr").hidden = true; say("zlMsg", s.error || "Không nối được, thử lại.", false); return; }
+    QR_T = setTimeout(() => pollQr(sid), 2000);
+  }
+  $("zlNew").onclick = () => openQr(""); $("zlCancel").onclick = stopQr;
+
+  function renderAgents() {
+    $("agList").innerHTML = SELF.bots.length ? SELF.bots.map((b) => { const p = pill(b);
+      return `<div class="item"><span class="n">🤖 <b>${esc(b.name)}</b></span><span class="pill ${p[0]}">${p[1]}</span>
+        <button class="ghost sm" data-agt="${esc(b.id)}">Huấn luyện</button><button class="del sm" data-agd="${esc(b.id)}">Xoá</button></div>`; }).join("")
+      : `<div class="empty">Chưa có trợ lý nào.</div>`;
+    $("agNew").disabled = SELF.bots.length >= (SELF.max_bots || 10);
+    document.querySelectorAll("[data-agt]").forEach((b) => b.onclick = () => { BOT = b.dataset.agt; $("pick").value = BOT; go("train"); });
+    document.querySelectorAll("[data-agd]").forEach((b) => b.onclick = async () => {
+      if (!confirm("Xoá trợ lý này? Bot của nó dừng ngay. Muốn lấy lại lời dặn thì phải nhờ chủ Hana.")) return;
+      try { await api("/staff/self/agent/delete", { form: { bot_id: b.dataset.agd } }); await reloadSelf(); say("agMsg", "Đã xoá.", true); }
+      catch (e) { say("agMsg", e.message, false); }
+    });
+  }
+  $("agNew").onclick = () => { $("agForm").hidden = false; say("agMsg", ""); $("agName").value = ""; $("agPrompt").value = PROMPT_SAMPLE; $("agName").focus(); };
+  $("agCancel").onclick = () => { $("agForm").hidden = true; };
+  $("agSave").onclick = async () => {
+    $("agSave").disabled = true; say("agMsg", "Đang tạo...");
+    try {
+      const r = await api("/staff/self/agent/create", { form: { name: $("agName").value, prompt: $("agPrompt").value } });
+      $("agForm").hidden = true; await reloadSelf(); BOT = r.id; $("pick").value = BOT; say("agMsg", ""); go("train", can("teach") ? "docs" : "");
+      say("docMsg", "Đã tạo trợ lý. Giờ thêm tài liệu cho trợ lý đọc.", true);
+    } catch (e) { say("agMsg", e.message, false); }
+    $("agSave").disabled = false;
+  };
+
+  function renderBotSet() {
+    const b = selfBot(); if (!b) return;
+    const p = pill(b); $("pickState").className = "pill " + p[0]; $("pickState").textContent = p[1];
+    const cur = (b.accounts || [])[0] || "";
+    $("bsAcc").innerHTML = `<option value="">${SELF.zalo.length ? "Chưa chọn nick" : "Chưa nối nick Zalo nào"}</option>` + SELF.zalo.map((z) => {
+      const other = z.bot_id && z.bot_id !== b.id;
+      return `<option value="${esc(z.id)}" ${z.id === cur ? "selected" : ""} ${other ? "disabled" : ""}>${esc(z.label)}${other ? " (đang chạy " + esc(z.bot) + ")" : ""}</option>`; }).join("");
+    const known = SELF.levels.some((l) => l.id === b.level);
+    $("bsLevels").innerHTML = SELF.levels.map((l) => `<label class="mode ${l.id === b.level ? "on" : ""}"><input type="radio" name="bsl" value="${esc(l.id)}" ${l.id === b.level ? "checked" : ""}><div><b>${esc(l.label)}</b><span class="s">${esc(LEVEL_TXT[l.id] || "")}</span></div></label>`).join("")
+      + (known ? "" : `<div class="warnbar">Chủ Hana đã đặt mức "${esc(b.level_label)}" cho bot này.</div>`);
+    $("bsOn").checked = b.enabled; $("bsOnTxt").textContent = b.enabled ? "Bot đang bật" : "Bot đang tắt";
+    document.querySelectorAll('[name="bsl"]').forEach((r) => r.onchange = () => saveBot({ level: r.value }, "Đã đổi quyền."));
+  }
+  async function saveBot(form, done) {
+    say("bsMsg", "Đang lưu...");
+    try { await api("/staff/self/bot", { form: Object.assign({ bot_id: BOT }, form) }); await reloadSelf(); say("bsMsg", done, true); }
+    catch (e) { await reloadSelf().catch(() => {}); say("bsMsg", e.message, false); }
+  }
+  $("bsAcc").onchange = () => saveBot({ account: $("bsAcc").value }, "Đã đổi nick Zalo.");
+  $("bsOn").onchange = () => saveBot({ on: $("bsOn").checked ? "1" : "0" }, $("bsOn").checked ? "Đã bật bot." : "Đã tắt bot.");
+
+  $("upDoc").onclick = () => $("upDocFile").click();
+  $("upDocFile").onchange = async () => {
+    const f = $("upDocFile").files[0]; $("upDocFile").value = "";
+    if (!f) return;
+    const body = new FormData(); body.append("bot_id", BOT); body.append("file", f);
+    $("upDoc").disabled = true; say("docMsg", "Đang đọc file " + f.name + "...");
+    try { await api("/staff/self/doc-file", { body }); say("docMsg", "Đã thêm " + f.name + ". Bấm Sửa để xem lại chữ trong tài liệu.", true); loadDocs(); }
+    catch (e) { say("docMsg", e.message, false); }
+    $("upDoc").disabled = false;
+  };
+
+  function renderBots() {
+    $("botList").innerHTML = BOTS.map((b) => {
+      const st = !b.enabled ? ["", "Đang tắt"] : b.state === "error" ? ["err", "Lỗi kết nối"] : ["on", "Đang trực " + (CH[b.channel] || b.channel || "")];
+      return `<button class="as ${b.id === BOT ? "on" : ""}" data-bot="${esc(b.id)}"><div class="av">🌼</div>
+        <div><div class="n">${esc(b.name)}</div><div class="m"><span class="dot ${st[0]}"></span>${esc(st[1])}</div></div></button>`;
+    }).join("");
+    document.querySelectorAll("[data-bot]").forEach((x) => x.onclick = () => loadBot(x.dataset.bot));
+  }
+
+  async function loadBot(id) {
+    BOT = id; renderBots(); say("botMsg", "");
+    if (ME.self) { $("pick").value = id; renderBotSet(); ["bsMsg", "docMsg", "promptMsg", "linkMsg"].forEach((x) => say(x, "")); } $("chat").innerHTML = ""; $("docEdit").hidden = true;
+    CONV = 0; TRAIN = []; $("trChat").innerHTML = ""; $("ibMsgs").innerHTML = ""; $("ibComp").hidden = true;
+    $("ibHead").innerHTML = '<span class="s">Chọn một cuộc chat bên trái để xem.</span>';
+    $("work").hidden = false;
+    const first = [...document.querySelectorAll("[data-tab]")].find((b) => !b.hidden && !b.querySelector(".soon"));
+    const cur = document.querySelector('[data-tab][aria-selected="true"]');
+    openTab(cur && !cur.hidden ? cur.dataset.tab : (first ? first.dataset.tab : "try"));
+    if (!(ME.perms || []).includes("teach")) return;
+    try {
+      const a = await api("/staff/agent?bot_id=" + encodeURIComponent(id));
+      $("prompt").value = a.prompt || "";
+      checkPrompt();
+      renderLinks(a.links || []);
+      loadDocs();
+    } catch (e) { if (e.message !== "login") say("botMsg", e.message, false); }
+  }
+
+  // A pasted chat preamble ("em viết bản đầy đủ... anh copy hết dán vào") is read by the bot as an instruction.
+  function checkPrompt() {
+    const head = $("prompt").value.slice(0, 400).toLowerCase();
+    const bad = /(anh|chị|bạn) (xem|copy|dán)|em viết bản|dưới đây là|copy hết|dán vào ô/.test(head);
+    $("promptWarn").hidden = !bad;
+    if (bad) $("promptWarn").textContent = "⚠️ Đầu lời dặn có vẻ còn dính câu chat thừa (ví dụ \"em viết bản đầy đủ... anh copy hết dán vào\"). Trợ lý sẽ đọc cả câu đó như lời dặn. Nên xoá phần thừa ở đầu rồi bấm Lưu.";
+  }
+  $("prompt").addEventListener("input", checkPrompt);
+
+  $("savePrompt").onclick = async () => {
+    $("savePrompt").disabled = true; say("promptMsg", "Đang lưu...");
+    try { await api("/staff/agent", { form: { bot_id: BOT, prompt: $("prompt").value } }); say("promptMsg", "Đã lưu. Trợ lý dùng lời dặn mới từ tin nhắn sau.", true); checkPrompt(); }
+    catch (e) { say("promptMsg", e.message, false); }
+    $("savePrompt").disabled = false;
+  };
+
+  async function loadDocs() {
+    const d = await api("/staff/docs?bot_id=" + encodeURIComponent(BOT));
+    const box = $("docList");
+    box.innerHTML = d.docs.length ? d.docs.map((x) => `<div class="item"><span class="n">📄 ${esc(x.title)}</span>
+      <button class="ghost sm" data-edit="${esc(x.slug)}">Sửa</button><button class="del sm" data-del="${esc(x.slug)}">Xoá</button></div>`).join("")
+      : `<div class="empty">Chưa có tài liệu nào.</div>`;
+    box.querySelectorAll("[data-edit]").forEach((b) => b.onclick = () => openDoc(b.dataset.edit));
+    box.querySelectorAll("[data-del]").forEach((b) => b.onclick = async () => {
+      if (!confirm("Xoá tài liệu này? Trợ lý sẽ không dùng nó nữa.")) return;
+      try { await api("/staff/doc/delete", { form: { bot_id: BOT, slug: b.dataset.del } }); say("docMsg", "Đã xoá.", true); loadDocs(); }
+      catch (e) { say("docMsg", e.message, false); }
+    });
+  }
+  async function openDoc(slug) {
+    editing = slug || ""; say("docMsg", "");
+    $("docTitle").value = ""; $("docBody").value = ""; $("docTitle").disabled = !!slug;
+    if (slug) {
+      try { const d = await api("/staff/doc?bot_id=" + encodeURIComponent(BOT) + "&slug=" + encodeURIComponent(slug));
+        $("docTitle").value = d.title; $("docBody").value = String(d.content || "").replace(/^# .*\n+/, ""); }
+      catch (e) { say("docMsg", e.message, false); return; }
+    }
+    $("docEdit").hidden = false; (slug ? $("docBody") : $("docTitle")).focus();
+  }
+  $("newDoc").onclick = () => openDoc("");
+  $("cancelDoc").onclick = () => { $("docEdit").hidden = true; editing = ""; };
+  $("saveDoc").onclick = async () => {
+    $("saveDoc").disabled = true; say("docMsg", "Đang lưu...");
+    try {
+      await api("/staff/doc", { form: { bot_id: BOT, title: $("docTitle").value, content: $("docBody").value, slug: editing } });
+      say("docMsg", "Đã lưu. Trợ lý dùng tài liệu này từ tin nhắn sau.", true); $("docEdit").hidden = true; editing = ""; loadDocs();
+    } catch (e) { say("docMsg", e.message, false); }
+    $("saveDoc").disabled = false;
+  };
+
+  function renderLinks(links) {
+    const box = $("linkList");
+    box.innerHTML = links.length ? links.map((l) => `<div class="item"><span class="n">🔗 <a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label || l.url)}</a></span>
+      <button class="del sm" data-lk="${esc(l.id)}">Gỡ</button></div>`).join("") : `<div class="empty">Chưa gắn link nào.</div>`;
+    box.querySelectorAll("[data-lk]").forEach((b) => b.onclick = async () => {
+      if (!confirm("Gỡ link này khỏi trợ lý? File trên Google vẫn còn.")) return;
+      try { await api("/staff/links/delete", { form: { bot_id: BOT, link_id: b.dataset.lk } }); reloadLinks(); say("linkMsg", "Đã gỡ.", true); }
+      catch (e) { say("linkMsg", e.message, false); }
+    });
+  }
+  async function reloadLinks() { const a = await api("/staff/agent?bot_id=" + encodeURIComponent(BOT)); renderLinks(a.links || []); }
+  $("addLink").onclick = async () => {
+    say("linkMsg", "Đang thêm...");
+    try { await api("/staff/links", { form: { bot_id: BOT, url: $("linkUrl").value.trim(), label: $("linkLabel").value.trim() } });
+      $("linkUrl").value = ""; $("linkLabel").value = ""; say("linkMsg", "Đã thêm link.", true); reloadLinks(); }
+    catch (e) { say("linkMsg", e.message, false); }
+  };
+
+  // Zalo draws **bold** and {red:...}; the page shows them the same way instead of the raw marks (server/zalo_markup.py).
+  const TINT = { red: "#db342e", orange: "#f27806", yellow: "#b98900", green: "#15a85f" };
+  function zaloText(s) {
+    return esc(s).replace(/\*\*(?!\s)([^\n]+?)\*\*/g, "<b>$1</b>").replace(/~~(?!\s)([^\n]+?)~~/g, "<s>$1</s>")
+      .replace(/\{(red|orange|yellow|green|big|small):([^{}\n]+?)\}/g, (m, k, t) => TINT[k] ? `<span style="color:${TINT[k]}">${t}</span>` : t);
+  }
+  function bubble(cls, text) { const d = document.createElement("div"); d.className = "b " + cls; if (cls === "bot") d.innerHTML = zaloText(text); else d.textContent = text; $("chat").appendChild(d); d.scrollIntoView({ block: "nearest" }); return d; }
+  async function sendTry() {
+    const text = $("tryText").value.trim();
+    if (!text) return;
+    $("tryText").value = ""; bubble("me", text);
+    const wait = bubble("note", "Trợ lý đang trả lời...");
+    $("trySend").disabled = true;
+    try {
+      const r = await api("/staff/try", { form: { bot_id: BOT, text } });
+      wait.remove();
+      if (r.text) bubble("bot", r.text);
+      else bubble("note", "Trợ lý sẽ im lặng với tin này" + (r.reason ? ": " + r.reason : "."));
+    } catch (e) { wait.remove(); if (e.message !== "login") bubble("note", e.message); }
+    $("trySend").disabled = false; $("tryText").focus();
+  }
+  $("trySend").onclick = sendTry;
+  $("tryText").onkeydown = (e) => { if (e.key === "Enter") sendTry(); };
+
+  const fmt = (ts) => { if (!ts) return ""; const d = new Date(ts * 1000); const p = (n) => String(n).padStart(2, "0");
+    return `${p(d.getHours())}:${p(d.getMinutes())} ${p(d.getDate())}/${p(d.getMonth() + 1)}`; };
+  const has = (p) => (ME.perms || []).includes(p);
+  const DAYN = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
+
+  // ---------- Inbox ----------
+  async function loadInbox() {
+    const d = await api("/staff/inbox?bot_id=" + encodeURIComponent(BOT) + "&q=" + encodeURIComponent($("ibQ").value.trim()));
+    $("ibList").innerHTML = d.conversations.map((c) => {
+      const tag = c.mode === "human" ? '<span class="tag hu">Người đang trả lời</span>' : c.last_by === "customer" ? '<span class="tag wait">Chờ trả lời</span>' : '<span class="tag ai">AI đã trả lời</span>';
+      return `<button class="ci ${c.id === CONV ? "on" : ""}" data-conv="${c.id}"><div class="av p" style="width:34px;height:34px">${c.chat_type === "group" ? "👥" : esc((c.title || "?").charAt(0).toUpperCase())}</div>
+        <div style="min-width:0"><div class="n">${esc(c.title)}</div><div class="pv">${esc(c.last)}</div>${tag}</div>
+        <div class="r">${esc(fmt(c.at))}${c.unread ? `<br><span class="cnt">${c.unread}</span>` : ""}</div></button>`;
+    }).join("") || '<div class="empty" style="padding:12px">Chưa có cuộc chat nào.</div>';
+    document.querySelectorAll("[data-conv]").forEach((b) => b.onclick = () => openConv(+b.dataset.conv));
+  }
+  $("ibFind").onclick = () => loadInbox();
+  $("ibQ").onkeydown = (e) => { if (e.key === "Enter") loadInbox(); };
+  async function openConv(id) {
+    CONV = id;
+    document.querySelectorAll("[data-conv]").forEach((b) => b.classList.toggle("on", +b.dataset.conv === id));
+    const d = await api(`/staff/inbox/messages?bot_id=${encodeURIComponent(BOT)}&conv_id=${id}`);
+    const c = d.conversation;
+    $("ibHead").innerHTML = `<div><b>${esc(c.title)}</b><div class="s">${c.chat_type === "group" ? "Nhóm" : "Nhắn riêng"} · ${c.mode === "human" ? "người đang trả lời, AI tạm im" : "AI đang trực"}</div></div><div class="sp"></div>
+      ${has("reply") ? (c.mode === "human" ? '<button class="ghost sm" id="ibAi">Trả lại cho AI</button>' : '<button class="ghost sm" id="ibHu">⏸ Tôi trả lời thay AI</button>') : ""}`;
+    let lastQ = "";
+    $("ibMsgs").innerHTML = d.messages.map((m) => {
+      const t = esc(m.type === "text" ? m.text : (m.text || "[" + m.type + "]"));
+      if (m.who === "customer") { lastQ = m.text; return `<div class="m1">${t}<div class="meta">${esc(m.name || "Khách")} · ${esc(fmt(m.at))}</div></div>`; }
+      if (m.who === "bot" || m.who === "ai") return `<div class="m2">${m.type === "text" ? zaloText(m.text) : t}<div class="meta">🤖 AI · ${esc(fmt(m.at))}</div>
+        ${has("teach") ? `<div class="acts"><button class="ghost sm" data-fix="${m.id}" data-q="${esc(lastQ)}" data-a="${esc(m.text)}">✏️ Sửa câu này & dạy lại</button></div>` : ""}</div>`;
+      if (m.who === "human") return `<div class="m3">${t}<div class="meta">👤 ${esc(m.name || "Người trả lời")} · ${esc(fmt(m.at))}</div></div>`;
+      return `<div class="b note">${t}</div>`;
+    }).join("") || '<div class="empty">Chưa có tin nhắn.</div>';
+    $("ibMsgs").scrollTop = 1e9;
+    $("ibComp").hidden = !has("reply");
+    if ($("ibAi")) $("ibAi").onclick = async () => { await api("/staff/inbox/mode", { form: { bot_id: BOT, conv_id: id, mode: "ai" } }); openConv(id); loadInbox(); };
+    if ($("ibHu")) $("ibHu").onclick = async () => { await api("/staff/inbox/mode", { form: { bot_id: BOT, conv_id: id, mode: "human" } }); openConv(id); loadInbox(); };
+    document.querySelectorAll("[data-fix]").forEach((b) => b.onclick = async () => {
+      const ans = prompt("Câu trả lời đúng cho câu này là gì? Trợ lý sẽ học để lần sau trả lời như vậy.", b.dataset.a);
+      if (!ans) return;
+      try { await api("/staff/inbox/teach", { form: { bot_id: BOT, question: b.dataset.q, answer: ans } }); alert("Đã dạy lại. Câu này được lưu vào tài liệu \"Câu trả lời mẫu\"."); }
+      catch (e) { alert(e.message); }
+    });
+  }
+  $("ibSend").onclick = async () => {
+    const text = $("ibText").value.trim(); if (!text || !CONV) return;
+    $("ibSend").disabled = true;
+    try { await api("/staff/inbox/reply", { form: { bot_id: BOT, conv_id: CONV, text } }); $("ibText").value = ""; await openConv(CONV); loadInbox(); }
+    catch (e) { alert(e.message); }
+    $("ibSend").disabled = false;
+  };
+  $("ibText").onkeydown = (e) => { if (e.key === "Enter") $("ibSend").click(); };
+
+  // ---------- Groups ----------
+  let GR = [];
+  async function loadGroups() {
+    const d = await api("/staff/groups?bot_id=" + encodeURIComponent(BOT) + "&q=" + encodeURIComponent($("grQ").value.trim()));
+    const aud = d.audience === "all" && d.reply_when === "auto" ? "auto" : d.audience;
+    document.querySelectorAll('input[name="aud"]').forEach((r) => { r.checked = r.value === aud; });
+    document.querySelectorAll('input[name="rw"]').forEach((r) => { r.checked = r.value === (d.reply_when === "always" ? "always" : "mention"); });
+    GR = d.chats; drawModes(); drawGroups();
+  }
+  function curAud() { const r = document.querySelector('input[name="aud"]:checked'); return r ? r.value : "nhom"; }
+  function drawModes() {
+    document.querySelectorAll(".mode").forEach((m) => m.classList.toggle("on", m.querySelector("input").checked));
+    $("grRw").hidden = curAud() === "auto";
+  }
+  function drawGroups() {
+    const aud = curAud();
+    $("grList").innerHTML = GR.map((c, i) => {
+      const fixed = aud === "all" || aud === "auto" || (aud === "nhom" && c.type !== "group");
+      return `<tr><td><b>${esc(c.name)}</b>${c.waiting ? ' <span class="tag wait">chờ duyệt</span>' : ""}</td><td>${c.type === "group" ? "Nhóm" : "Nhắn riêng"}</td>
+        <td><label class="sw"><input type="checkbox" data-gi="${i}" ${fixed || c.on ? "checked" : ""} ${fixed ? "disabled" : ""}><span></span></label></td></tr>`;
+    }).join("") || '<tr><td colspan="3" class="empty">Chưa thấy nhóm hay người nào nhắn nick này.</td></tr>';
+    document.querySelectorAll("[data-gi]").forEach((x) => x.onchange = () => { GR[+x.dataset.gi].on = x.checked; });
+  }
+  document.querySelectorAll('input[name="aud"]').forEach((r) => r.onchange = () => { drawModes(); drawGroups(); });
+  $("grFind").onclick = () => loadGroups();
+  $("grSave").onclick = async () => {
+    const aud = curAud();
+    const rw = (document.querySelector('input[name="rw"]:checked') || {}).value || "mention";
+    const form = { bot_id: BOT, audience: aud, reply_when: rw,
+      groups: GR.filter((c) => c.type === "group" && c.on).map((c) => c.id).join(","),
+      people: GR.filter((c) => c.type !== "group" && c.on).map((c) => c.id).join(",") };
+    say("grMsg", "Đang lưu...");
+    try { await api("/staff/groups", { form }); say("grMsg", "Đã lưu. Bot dùng cài đặt mới ngay.", true); }
+    catch (e) {
+      if (/xác nhận/i.test(e.message) && confirm("Bot sẽ trả lời MỌI cuộc chat trên nick này, kể cả nhóm chưa chọn. Bạn chắc chắn?")) {
+        form.confirm = "1";
+        try { await api("/staff/groups", { form }); say("grMsg", "Đã lưu. Bot dùng cài đặt mới ngay.", true); } catch (e2) { say("grMsg", e2.message, false); }
+      } else say("grMsg", e.message, false);
+    }
+  };
+
+  // ---------- Scheduled messages ----------
+  $("scDays").innerHTML = DAYN.map((d, i) => `<label><input type="checkbox" value="${i}" ${i === 4 ? "checked" : ""}> ${d}</label>`).join("");
+  document.querySelectorAll('input[name="sck"]').forEach((r) => r.onchange = () => { const once = r.value === "once" && r.checked; $("scOnce").hidden = !once; $("scWeekly").hidden = once; });
+  async function loadSchedules() {
+    const [d, t] = await Promise.all([api("/staff/schedules?bot_id=" + encodeURIComponent(BOT)), api("/staff/targets?bot_id=" + encodeURIComponent(BOT))]);
+    SCHED = d.schedules; TARGETS = t.targets;
+    $("scNew").hidden = !has("schedule"); $("scNow").hidden = !has("send_now");
+    $("scList").innerHTML = SCHED.map((s) => {
+      const when = s.kind === "once" ? "Một lần: " + fmt(s.at) : (s.days || []).map((x) => DAYN[x]).join(", ") + " hằng tuần, " + s.time;
+      const st = s.done ? '<span class="pill off">Đã gửi</span>' : s.enabled ? '<span class="pill on">Đang bật</span>' : '<span class="pill off">Tạm dừng</span>';
+      return `<tr><td><b>${esc(when)}</b>${s.next_run ? `<div class="s">Lần tới: ${esc(fmt(s.next_run))}</div>` : ""}</td><td>${esc((s.target_names || []).join(", "))}</td>
+        <td>${esc(s.text.slice(0, 120))}</td><td>${esc(s.by || "")}</td><td>${st}</td>
+        <td style="white-space:nowrap">${has("schedule") ? `<button class="ghost sm" data-sce="${s.id}">Sửa</button> ${s.done ? "" : `<button class="ghost sm" data-sct="${s.id}" data-on="${s.enabled ? 0 : 1}">${s.enabled ? "Tạm dừng" : "Bật lại"}</button>`} ${s.kind === "weekly" && s.next_run ? `<button class="ghost sm" data-scs="${s.id}" data-day="${new Date(s.next_run * 1000).toISOString().slice(0, 10)}">Bỏ lần tới</button>` : ""} <button class="del sm" data-scd="${s.id}">Xoá</button>` : ""}</td></tr>`;
+    }).join("") || '<tr><td colspan="6" class="empty">Chưa có lịch nào.</td></tr>';
+    const log = []; SCHED.forEach((s) => (s.log || []).forEach((l) => log.push(l)));
+    log.sort((a, b) => b.ts - a.ts);
+    $("scLog").innerHTML = log.slice(0, 30).map((l) => `<tr><td>${esc(fmt(l.ts))}</td><td>${esc(l.name || "")}</td><td>${l.ok ? '<b style="color:var(--ok)">Đã gửi</b>' : '<b style="color:var(--bad)">Lỗi</b> ' + esc(l.err || "")}</td></tr>`).join("") || '<tr><td colspan="3" class="empty">Chưa gửi lần nào.</td></tr>';
+    document.querySelectorAll("[data-sce]").forEach((b) => b.onclick = () => openSched(SCHED.find((x) => x.id === b.dataset.sce)));
+    document.querySelectorAll("[data-sct]").forEach((b) => b.onclick = async () => { await api("/staff/schedules/toggle", { form: { bot_id: BOT, id: b.dataset.sct, enabled: b.dataset.on } }); loadSchedules(); });
+    document.querySelectorAll("[data-scs]").forEach((b) => b.onclick = async () => { await api("/staff/schedules/toggle", { form: { bot_id: BOT, id: b.dataset.scs, skip: b.dataset.day } }); say("scMsg", "Đã bỏ lần gửi ngày " + b.dataset.day.split("-").reverse().join("/") + ".", true); loadSchedules(); });
+    document.querySelectorAll("[data-scd]").forEach((b) => b.onclick = async () => { if (!confirm("Xoá lịch gửi tin này?")) return; await api("/staff/schedules/delete", { form: { bot_id: BOT, id: b.dataset.scd } }); loadSchedules(); });
+  }
+  function openSched(s, now) {
+    SC_EDIT = s ? s.id : ""; SC_NOW = !!now;
+    $("scFormHead").textContent = now ? "Gửi ngay một thông báo" : s ? "Sửa lịch" : "Lịch mới";
+    $("scWhen").hidden = !!now; $("scSave").textContent = now ? "Gửi ngay" : "Lưu lịch";
+    $("scText").value = s ? s.text : "";
+    const chosen = new Set((s && s.targets) || []);
+    $("scTargets").innerHTML = TARGETS.map((t) => `<label><input type="checkbox" value="${t.id}" ${chosen.has(t.id) ? "checked" : ""}> ${t.chat_type === "group" ? "👥" : "👤"} ${esc(t.title)}</label>`).join("") || '<span class="empty">Bot chưa có cuộc chat nào.</span>';
+    const once = s && s.kind === "once";
+    document.querySelector(`input[name="sck"][value="${once ? "once" : "weekly"}"]`).checked = true;
+    $("scOnce").hidden = !once; $("scWeekly").hidden = !!once;
+    if (s && s.kind === "weekly") { $("scTime").value = s.time; $("scDays").querySelectorAll("input").forEach((x) => { x.checked = (s.days || []).includes(+x.value); }); }
+    if (once) { const d = new Date(s.at * 1000); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); $("scAt").value = d.toISOString().slice(0, 16); }
+    $("scForm").hidden = false; $("scText").focus();
+  }
+  $("scNew").onclick = () => openSched(null);
+  $("scNow").onclick = () => openSched(null, true);
+  $("scCancel").onclick = () => { $("scForm").hidden = true; };
+  $("scSave").onclick = async () => {
+    const targets = [...$("scTargets").querySelectorAll("input:checked")].map((x) => x.value).join(",");
+    const form = { bot_id: BOT, text: $("scText").value, targets };
+    $("scSave").disabled = true; say("scMsg", SC_NOW ? "Đang gửi..." : "Đang lưu...");
+    try {
+      if (SC_NOW) {
+        if (!confirm("Gửi ngay tin này tới các nơi đã chọn?")) { $("scSave").disabled = false; say("scMsg", ""); return; }
+        const r = await api("/staff/send-now", { form });
+        say("scMsg", `Đã gửi ${r.sent} nơi` + (r.failed ? `, lỗi ${r.failed} nơi: ${(r.errors || []).join("; ")}` : "."), !r.failed);
+      } else {
+        const kind = document.querySelector('input[name="sck"]:checked').value;
+        form.kind = kind; form.id = SC_EDIT;
+        if (kind === "once") form.at = String(Math.floor(new Date($("scAt").value).getTime() / 1000));
+        else { form.time = $("scTime").value; form.days = [...$("scDays").querySelectorAll("input:checked")].map((x) => x.value).join(","); }
+        await api("/staff/schedules/save", { form });
+        say("scMsg", "Đã lưu lịch.", true);
+      }
+      $("scForm").hidden = true; loadSchedules();
+    } catch (e) { say("scMsg", e.message, false); }
+    $("scSave").disabled = false;
+  };
+
+  // ---------- Temporary notices ----------
+  async function loadNotices() {
+    const d = await api("/staff/notices?bot_id=" + encodeURIComponent(BOT));
+    $("ntList").innerHTML = d.notices.map((n) => `<div class="item"><span class="n">📢 ${esc(n.title)} <span class="s">· đến hết ${esc(n.until.split("-").reverse().join("/"))} · ${esc(n.by || "")}</span></span>
+      <button class="del sm" data-nt="${esc(n.slug)}">Gỡ</button></div>`).join("") || '<div class="empty">Chưa có thông báo nào.</div>';
+    document.querySelectorAll("[data-nt]").forEach((b) => b.onclick = async () => { if (!confirm("Gỡ thông báo này?")) return; await api("/staff/notices/delete", { form: { bot_id: BOT, slug: b.dataset.nt } }); loadNotices(); loadDocs(); });
+    if (!$("ntUntil").value) { const t = new Date(Date.now() + 7 * 864e5); $("ntUntil").value = t.toISOString().slice(0, 10); }
+  }
+  $("ntAdd").onclick = async () => {
+    say("ntMsg", "Đang lưu...");
+    try { await api("/staff/notices/save", { form: { bot_id: BOT, title: $("ntTitle").value, content: $("ntBody").value, until: $("ntUntil").value } });
+      $("ntTitle").value = ""; $("ntBody").value = ""; say("ntMsg", "Đã thêm. Trợ lý dùng thông báo này tới hết ngày đã chọn.", true); loadNotices(); loadDocs(); }
+    catch (e) { say("ntMsg", e.message, false); }
+  };
+
+  // ---------- Training chat ----------
+  const ACT = { doc_upsert: "Lưu tài liệu", prompt_append: "Thêm vào lời dặn", prompt_replace: "Sửa lời dặn", notice: "Thông báo tạm thời", schedule: "Lịch gửi tin" };
+  function actText(a) {
+    if (a.type === "doc_upsert") return `<b>${esc(a.title || "")}</b><br>${esc(String(a.content || "").slice(0, 600))}`;
+    if (a.type === "prompt_append") return esc(a.text || "");
+    if (a.type === "prompt_replace") return `Cũ: ${esc(a.find || "")}<br><b>Mới: ${esc(a.replace || "")}</b>`;
+    if (a.type === "notice") return `<b>${esc(a.title || "")}</b> (đến hết ${esc(a.until || "")})<br>${esc(a.content || "")}`;
+    if (a.type === "schedule") {
+      const names = (a.targets || []).map((t) => ((TARGETS.find((x) => x.id === +t) || {}).title || "#" + t)).join(", ");
+      const when = a.kind === "once" ? "Một lần: " + esc(a.at || "") : (a.days || []).map((x) => DAYN[x]).join(", ") + " hằng tuần, " + esc(a.time || "");
+      return `📅 <b>${when}</b><br>👥 ${esc(names)}<br>✉️ "${esc(a.text || "")}"`;
+    }
+    return "";
+  }
+  async function sendTrain() {
+    const text = $("trText").value.trim(); if (!text) return;
+    $("trText").value = "";
+    const me = document.createElement("div"); me.className = "b me"; me.textContent = text; $("trChat").appendChild(me);
+    const wait = document.createElement("div"); wait.className = "b note"; wait.textContent = "Trợ lý đang suy nghĩ..."; $("trChat").appendChild(wait);
+    $("trSend").disabled = true;
+    try {
+      if (!TARGETS.length && (has("schedule") || has("send_now"))) { try { TARGETS = (await api("/staff/targets?bot_id=" + encodeURIComponent(BOT))).targets; } catch (e) {} }
+      const r = await api("/staff/train", { form: { bot_id: BOT, message: text, history: JSON.stringify(TRAIN.slice(-8)) } });
+      wait.remove();
+      TRAIN.push({ role: "nhân sự", text }, { role: "trợ lý", text: r.reply || "" });
+      const box = document.createElement("div"); box.className = "b bot";
+      box.innerHTML = esc(r.reply || "") + (r.actions || []).map((a, i) => `<div class="card2"><div class="k">Đề xuất: ${esc(ACT[a.type] || a.type)}</div>${actText(a)}
+        <div class="acts"><button class="sm" data-ap="${i}">Áp dụng</button><button class="ghost sm" data-sk="${i}">Bỏ qua</button></div></div>`).join("");
+      $("trChat").appendChild(box);
+      box.querySelectorAll("[data-ap]").forEach((b) => b.onclick = async () => {
+        b.disabled = true;
+        try { const res = await api("/staff/train/apply", { form: { bot_id: BOT, action: JSON.stringify(r.actions[+b.dataset.ap]) } });
+          b.closest(".card2").querySelector(".acts").innerHTML = `<b style="color:var(--ok)">✓ ${esc(res.done || "Đã áp dụng")}</b>`; loadBotTexts(); }
+        catch (e) { b.disabled = false; alert(e.message); }
+      });
+      box.querySelectorAll("[data-sk]").forEach((b) => b.onclick = () => { b.closest(".card2").querySelector(".acts").innerHTML = '<span class="s">Đã bỏ qua</span>'; });
+      box.scrollIntoView({ block: "nearest" });
+    } catch (e) { wait.remove(); if (e.message !== "login") { const n = document.createElement("div"); n.className = "b note"; n.textContent = e.message; $("trChat").appendChild(n); } }
+    $("trSend").disabled = false; $("trText").focus();
+  }
+  async function loadBotTexts() {
+    if (!has("teach")) return;
+    try { const a = await api("/staff/agent?bot_id=" + encodeURIComponent(BOT)); $("prompt").value = a.prompt || ""; checkPrompt(); loadDocs(); } catch (e) {}
+  }
+  $("trSend").onclick = sendTrain;
+  $("trText").onkeydown = (e) => { if (e.key === "Enter") sendTrain(); };
+
+  // ---------- History ----------
+  const EV = { staff_zalo_connected: "Nối nick Zalo", staff_zalo_removed: "Ngắt nick Zalo", staff_agent_created: "Tạo trợ lý", staff_agent_deleted: "Xoá trợ lý", staff_bot_changed: "Đổi cài đặt bot", staff_agent_saved: "Sửa lời dặn", staff_doc_saved: "Lưu tài liệu", staff_doc_deleted: "Xoá tài liệu", staff_link_added: "Thêm link",
+    staff_link_deleted: "Gỡ link", staff_groups_saved: "Đổi nhóm trực", staff_replied: "Trả lời khách", staff_mode: "Đổi người trực", staff_taught: "Sửa & dạy lại",
+    staff_schedule_saved: "Lưu lịch gửi tin", staff_schedule_toggled: "Bật/tắt lịch", staff_schedule_deleted: "Xoá lịch", staff_sent_now: "Gửi ngay",
+    staff_notice_saved: "Thêm thông báo", staff_notice_deleted: "Gỡ thông báo" };
+  async function loadHistory() {
+    const d = await api("/staff/history");
+    $("hsList").innerHTML = d.items.map((x) => `<tr><td style="white-space:nowrap">${esc(fmt(x.ts))}</td><td>${esc(x.who)}</td><td>${esc(EV[x.event] || x.event)}</td><td>${esc(x.detail)}</td></tr>`).join("")
+      || '<tr><td colspan="4" class="empty">Chưa có thay đổi nào.</td></tr>';
+  }
+
+  start();
+})();
+</script>
+</body>
+</html>

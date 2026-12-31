@@ -141,6 +141,7 @@ def tai_khoan() -> List[dict]:
         tt = _TT.get(c["id"]) or {}
         out.append({
             "id": c["id"], "label": c.get("label") or "Zalo", "channel": KENH,
+            "staff_team": str((c.get("config") or {}).get("staff_team") or ""),
             "theo_doi": bool(cfg.get(c["id"])),
             "lan_cuoi": tt.get("lan_cuoi") or 0, "loi": tt.get("loi") or "",
             "so_tin": int(tt.get("so_tin") or 0),
@@ -226,6 +227,73 @@ async def labels_of_chat(conn_id: str, thread_id: str) -> List[str]:
 async def label_names(conn_id: str) -> List[str]:
     """Every label name of a connection, for the bot form's picker; [] when unknown."""
     return list((await _labels_of_conn(str(conn_id or ""))).get("names") or [])
+
+
+# ============================================================
+# Group polls for the bot (javis-zalo 1.17.0 `zalo_get_polls`)
+# ============================================================
+# A vote reaches the group as a bare "[group.poll]" message with the voter's name, so a bot could list who voted but not
+# what they chose (a teacher's report, 30/12/2026). Bots at the reading levels have no Zalo tools, so the channel reads
+# the polls of the bot's OWN group and the turn puts them in the prompt. Read only when the talk is about a poll, and
+# kept `POLL_TTL_S`: a busy group must not ask Zalo on every message.
+POLL_TTL_S = 30
+POLL_LIMIT = 3
+POLL_MARK = "[group.poll]"
+POLL_TEXT_MAX = 6000
+_POLL_WORDS = re.compile(r"bình\s*chọn|binh\s*chon|khảo\s*sát|khao\s*sat|biểu\s*quyết|\b(?:ai|đã|chưa)\s+chọn\b|\bpolls?\b|\bvotes?\b|\bvoted\b", re.I)
+_POLLS: Dict[tuple, tuple] = {}      # (conn_id, group id) -> (time, text)
+
+
+def about_poll(text: str, recent: str = "") -> bool:
+    """Is this turn about a poll: the question names one, or a vote is among the group's latest messages."""
+    return bool(_POLL_WORDS.search(str(text or ""))) or POLL_MARK in str(recent or "")
+
+
+def polls_text(data: Any) -> str:
+    """`zalo_get_polls` result as lines for the prompt. In a poll that hides its results until people vote, the bot gives
+    no result either: it answers inside the group, to members who may not have voted yet."""
+    out: List[str] = []
+    for p in (data.get("polls") if isinstance(data, dict) else None) or []:
+        if not isinstance(p, dict):
+            continue
+        flags = [w for on, w in ((p.get("closed"), "đã đóng"), (p.get("multiChoice"), "được chọn nhiều"),
+                                 (p.get("anonymous"), "ẩn danh, không xem được ai chọn gì")) if on]
+        out.append(f"Bình chọn: {p.get('question') or ''}" + (f" ({'; '.join(flags)})" if flags else ""))
+        hidden = bool(p.get("resultsHiddenUntilVote"))
+        for o in p.get("options") or []:
+            line = f"- {o.get('text') or ''}"
+            if not hidden:
+                line += f": {int(o.get('votes') or 0)} lượt"
+                who = [str(v.get("name") or v.get("userId") or "") for v in o.get("voters") or []]
+                if who:
+                    line += " - " + ", ".join(who)
+                if o.get("votersIncomplete"):
+                    line += " (danh sách người chọn chưa đủ)"
+            out.append(line)
+        if hidden:
+            out.append("(Người tạo đặt ẩn kết quả cho tới khi bình chọn, không nêu kết quả trong nhóm.)")
+    return "\n".join(out)
+
+
+async def polls_of_group(conn_id: str, group_id: str) -> str:
+    """The latest polls of one group as prompt text, "" when none or unreadable. Never raises."""
+    key, now = (str(conn_id or ""), str(group_id or "")), time.time()
+    hit = _POLLS.get(key)
+    if hit and now - hit[0] < POLL_TTL_S:
+        return hit[1]
+    conn = ket_noi_theo_id(key[0])
+    if not conn or not key[1]:
+        return ""
+    try:
+        text = polls_text(await asyncio.wait_for(
+            _goi(conn, "zalo_get_polls", {"threadId": key[1], "limit": POLL_LIMIT}), timeout=12))
+    except Exception as e:      # noqa: BLE001 - without the polls the bot answers as before
+        print(f"[zalo-personal {conn_id}] đọc bình chọn lỗi: {type(e).__name__}: {str(e)[:160]}", file=sys.stderr)
+        text = ""
+    if len(_POLLS) > 500:
+        _POLLS.clear()
+    _POLLS[key] = (now, text)
+    return text
 
 
 def _json_cua(raw: Any) -> Any:

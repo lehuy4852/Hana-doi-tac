@@ -39,6 +39,7 @@ nối" là một lệnh rmtree trỏ đi đâu cũng được.
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import sys
 import time
@@ -87,7 +88,12 @@ def _thu_muc_home(conn: dict) -> list[Path]:
     sót đúng loại thư mục có credential.
     """
     ra: list[Path] = []
-    khai = ((conn.get("config") or {}).get("home_dir") or "").strip()
+    import mcp_store
+    homes = mcp_store.home_dirs()
+    khai = str((conn.get("config") or {}).get("home_dir") or homes.get(conn.get("id")) or "").strip()
+    # The prefix scan below also matches another nick ("zalo-minh*" matches "zalo-minhanh-..."): a folder another
+    # connection signs in from is never this one's to delete (2026-12-27).
+    other_homes = {os.path.realpath(h) for i, h in homes.items() if i != conn.get("id")}
     if khai:
         p = Path(khai)
         if _an_toan_de_xoa(p, HOME_DIR):
@@ -100,7 +106,8 @@ def _thu_muc_home(conn: dict) -> list[Path]:
     slug = conn.get("slug") or ""
     if cid and slug and HOME_DIR.is_dir():
         for p in HOME_DIR.glob(f"{cid}-{slug}*"):
-            if p.is_dir() and _an_toan_de_xoa(p, HOME_DIR) and p not in ra:
+            if (p.is_dir() and _an_toan_de_xoa(p, HOME_DIR) and p not in ra
+                    and os.path.realpath(p) not in other_homes):
                 ra.append(p)
     return ra
 

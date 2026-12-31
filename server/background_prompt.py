@@ -35,7 +35,7 @@ CLAUDE_MD_PATH = Path(__file__).resolve().parent.parent / "CLAUDE.md"
 # sha256 of the CLAUDE.md this contract was checked against. Changing CLAUDE.md fails
 # tests/python/test_background_prompt.py until someone reads the new rule, carries it into CONTRACT when a background
 # job needs it, and updates this hash.
-REVIEWED_CLAUDE_MD_SHA256 = "dd68206b2acb6af148a982e0dbf2bd46fdf02a4c24752d7a4ba28f6bf15a12bd"
+REVIEWED_CLAUDE_MD_SHA256 = "6f88ee3dcf314398300bb5996e7a1b85b22893a63b68079d1777de1ec90d7205"
 DEFAULT_BASIS_POINTS = 1000   # 10% of background jobs
 SALT = "background-prompt-v1"
 
@@ -80,7 +80,7 @@ options, no "Other") may follow it.
 `zalo_list_threads`, `zalo_search_threads`; send text with `zalo_send_message`, a link as a preview card with \
 `zalo_send_link`, images or files with `zalo_send_image`; tag in a group with `zalo_send_message` \
 plus `mentionAll` (everyone, only when the task says so) or `mentions` (userIds from `zalo_list_group_members`); group \
-note or poll with `zalo_create_note|poll`; see images with `zalo_read_images`; react with `zalo_add_reaction`. Never the old \
+note or poll with `zalo_create_note|poll`; who chose what in a poll with `zalo_get_polls`; see images with `zalo_read_images`; react with `zalo_add_reaction`. Never the old \
 `javis_zalo_send`. Send only what the task says to send, with the right `threadId` and `threadType` (0 person, \
 1 group). A name matching several chats: never guess, ask. Exactly one exact match: send.
 - Customer chats from every channel are on the Chatbot page; reply to one on its own channel with `inbox_find`, \

@@ -45,6 +45,7 @@ server/auth_audit.jsonl*
 # settings.json, the security log and the networks seen at sign-in. secret_guard.py refuses the AI these same names.
 server/.sessions_meta.json
 server/.auth_stamp.json
+server/.staff*.json
 server/security_log*.jsonl
 server/.login_networks.json
 server/.oauth_mcp.json

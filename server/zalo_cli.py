@@ -41,10 +41,10 @@ import winproc
 
 CONNECTOR_ID = "zalo"
 # HANA: the original author's GitHub is gone, so the pinned Zalo CLI (MIT; v1.14.0 as qualified, then Hana's own
-# v1.15.0 with group members and reminders, v1.16.0 with tags) ships inside Hana at third_party/javis-zalo/. The catalog and saved connections still carry the old pinned
+# v1.15.0 with group members and reminders, v1.16.0 with tags, v1.17.0 with polls) ships inside Hana at third_party/javis-zalo/. The catalog and saved connections still carry the old pinned
 # address; `local_package()` swaps it for this file right before npx/npm runs, so nothing is fetched from the Internet.
-PINNED_PACKAGE_URL = "https://hana.invalid/codeload/javis-zalo/tar.gz/refs/tags/v1.16.0"
-VENDORED_TGZ = Path(__file__).resolve().parent.parent / "third_party" / "javis-zalo" / "javis-zalo-1.16.0.tgz"
+PINNED_PACKAGE_URL = "https://hana.invalid/codeload/javis-zalo/tar.gz/refs/tags/v1.17.0"
+VENDORED_TGZ = Path(__file__).resolve().parent.parent / "third_party" / "javis-zalo" / "javis-zalo-1.17.0.tgz"
 _OLD_PINNED_HOSTS = ("https://hana.invalid/codeload/javis-zalo/", "https://codeload.github.com/blogminhquy/javis-zalo/")
 
 
@@ -89,8 +89,8 @@ def connections() -> List[dict]:
         return []
     out = []
     for c in mcp_store.resolved(enabled_only=True):
-        if c.get("connector_id") != CONNECTOR_ID:
-            continue
+        if c.get("connector_id") != CONNECTOR_ID or mcp_store.staff_team_of(c):
+            continue        # a staff member's own Zalo is not an account the owner's tools or a salon send from
         home = home_of(c)
         if home:
             out.append({"id": c["id"], "label": c.get("label") or "Zalo", "home": home})

@@ -153,6 +153,19 @@ def _find(d, cid):
     return next((c for c in d["connections"] if c.get("id") == cid), None)
 
 
+def staff_team_of(c):
+    """Team id of the staff area that signed this connection in (staff_self.py), or "". Such a Zalo account serves only
+    that person's bots: it is no tool of any assistant, is never the default account, and leaves other names alone."""
+    c = c or {}
+    return str((c.get("config") or {}).get("staff_team") or c.get("staff_team") or "")   # stored row, or `_public`
+
+
+def home_dirs():
+    """{connection id: its private sign-in folder}. `_public` leaves the folder out, so purge asks here."""
+    return {c.get("id"): h for c in _load()["connections"]
+            if (h := str((c.get("config") or {}).get("home_dir") or "").strip())}
+
+
 def _public(c):
     """Bản che secret trả ra frontend (giữ tên key, ẩn giá trị)."""
     h = c.get("headers") or {}
@@ -165,6 +178,7 @@ def _public(c):
         "enabled": bool(c.get("enabled")), "perm": c.get("perm") or "full",
         "deny_tools": c.get("deny_tools") or [], "is_default": bool(c.get("is_default")),
         "command": c.get("command", ""), "args": c.get("args") or [],
+        "staff_team": staff_team_of(c),
         "header_keys": list(h.keys()), "env_keys": list(e.keys()), "secret_keys": list(s.keys()),
     }
 
@@ -298,7 +312,8 @@ def add_connection(connector_id, data):
         "perm": data.get("perm") if data.get("perm") in mcp_catalog.PERM_RANK
                 else ((con or {}).get("default_perm") or "full"),
         "deny_tools": data.get("deny_tools") or [],
-        "is_default": not any(c.get("connector_id") == connector_id for c in d["connections"]),
+        "is_default": not staff_team_of(data) and not any(
+            c.get("connector_id") == connector_id and not staff_team_of(c) for c in d["connections"]),
     }
     d["connections"].append(conn)
     _save(d)
@@ -417,7 +432,7 @@ def delete_connection(cid):
     d["connections"] = [c for c in d["connections"] if c.get("id") != cid]
     if victim and victim.get("is_default"):   # chuyển default cho tài khoản còn lại cùng connector
         for c in d["connections"]:
-            if c.get("connector_id") == victim.get("connector_id"):
+            if c.get("connector_id") == victim.get("connector_id") and not staff_team_of(c):
                 c["is_default"] = True
                 break
     _save(d)
@@ -457,7 +472,8 @@ def resolved(enabled_only=True):
     conns = [c for c in d["connections"] if c.get("enabled") or not enabled_only]
     counts = {}
     for c in conns:
-        counts[c["connector_id"]] = counts.get(c["connector_id"], 0) + 1
+        if not staff_team_of(c):    # a staff sign-in must not rename the owner's own Zalo tools
+            counts[c["connector_id"]] = counts.get(c["connector_id"], 0) + 1
     out = []
     taken_ns = set()
     for c in conns:
@@ -485,6 +501,8 @@ def resolved(enabled_only=True):
         headers = {k: v for k, v in headers.items() if v}
         if c["connector_id"] == "custom":
             ns = c.get("slug") or _slugify(c.get("label"))
+        elif staff_team_of(c):
+            ns = f"{c['connector_id']}-nv-{c['id']}"
         elif counts[c["connector_id"]] > 1:
             ns = f"{c['connector_id']}-{c.get('slug')}"
         else:
@@ -719,7 +737,7 @@ def rebuild_config():
     Khi hub bật, main.py dùng mcp_hub.claude_config_path() thay hàm này."""
     servers = {}
     for r in resolved(enabled_only=True):
-        if r.get("auth") == "oauth" or not r.get("namespace"):
+        if r.get("auth") == "oauth" or not r.get("namespace") or staff_team_of(r):
             continue
         t = r.get("transport") or "http"
         if t in ("http", "sse"):

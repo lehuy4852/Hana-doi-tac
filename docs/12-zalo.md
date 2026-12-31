@@ -250,6 +250,7 @@ Ghi chú và poll thì cần gói `javis.zalo`. Gói này có năm tool, mọi b
 | `zalo_create_note` | Tạo ghi chú nhóm, ghim được | Nguy hiểm (mức Toàn quyền) |
 | `zalo_create_reminder` | Nhắc hẹn hiện trong Zalo, chọn giờ và lặp (hằng ngày, tuần, tháng) | Nguy hiểm (mức Toàn quyền) |
 | `zalo_create_poll` | Poll cho nhóm: chọn nhiều đáp án, ẩn danh, hạn đóng | Nguy hiểm (mức Toàn quyền) |
+| `zalo_get_polls` | Đọc bình chọn của nhóm: câu hỏi, từng lựa chọn, ai chọn lựa chọn nào, ai chưa chọn (từ Hana Zalo 1.17.0) | Đọc |
 
 Nói trong chat như bình thường, ví dụ “nhắn nhóm Kinh doanh tag @minhquy họp lúc 9h nhé” hoặc “tạo poll trưa nay ăn gì trong nhóm Lớp Hana”.
 

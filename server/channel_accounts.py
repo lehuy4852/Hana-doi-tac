@@ -161,15 +161,37 @@ def keys_of_other_brains(brain: str) -> List[str]:
             mine = _clean_brain(a.get("brain"))
             if mine and mine != br and not brain_ident.same_brain(mine, br):
                 out.append(f"{a.get('channel')}:{a.get('id')}")
+    # A Zalo account a staff member signed in belongs to the brain of their area, unlike the owner's own ones.
+    for a in tai_khoan_ao():
+        if a.get("staff_team") and not (a["brain"] and brain_ident.same_brain(a["brain"], br)):
+            out.append(f"{a['channel']}:{a['id']}")
     return out
 
 
-def _ao_cua(conn_id: str, label: str = "") -> dict:
+def virtual_accounts_for(brain: str = "") -> List[dict]:
+    """`tai_khoan_ao` for one brain's bot form: every account of the owner, staff accounts only in their own brain."""
+    return [a for a in tai_khoan_ao() if not brain or not a.get("staff_team")
+            or (a["brain"] and brain_ident.same_brain(a["brain"], brain))]
+
+
+def _staff_brain(team_id: str) -> str:
+    """Brain of the staff area a Zalo account was signed in from (staff_self.py), or ""."""
+    if not team_id:
+        return ""
+    try:
+        import staff_accounts
+        return _clean_brain((staff_accounts.get_team(team_id) or {}).get("brain"))
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def _ao_cua(conn_id: str, label: str = "", staff_team: str = "") -> dict:
     """Bản ảo của một tài khoản kênh kiểu "account" (Zalo cá nhân), cùng hình với `_public`."""
     s = channels.spec("zalo_personal")
     return {
         "id": conn_id, "channel": "zalo_personal", "label": label or (s.nhan if s else "Zalo"),
-        "external_id": "", "brain": "", "meta": {}, "token_set": True, "kind": "account",
+        "external_id": "", "brain": _staff_brain(staff_team), "meta": {}, "token_set": True, "kind": "account",
+        "staff_team": staff_team,
         "channel_label": (channels.nhan_giao_dien("zalo_personal") if s
                           else localefmt.chu("Zalo cá nhân", "Personal Zalo")), "logo": s.logo if s else "zalo",
         "ao": True,
@@ -180,7 +202,8 @@ def tai_khoan_ao() -> List[dict]:
     """Tài khoản Zalo cá nhân đang có ở trang Kết nối, dưới dạng tài khoản kênh để CHỌN cho bot."""
     try:
         import zalo_personal_channel
-        return [_ao_cua(str(a["id"]), a.get("label") or "") for a in zalo_personal_channel.tai_khoan()]
+        return [_ao_cua(str(a["id"]), a.get("label") or "", str(a.get("staff_team") or ""))
+                for a in zalo_personal_channel.tai_khoan()]
     except Exception:
         return []
 

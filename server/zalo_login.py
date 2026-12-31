@@ -18,6 +18,7 @@ import sys
 import threading
 import time
 import uuid
+from pathlib import Path
 
 import mcp_store
 import localefmt
@@ -95,7 +96,7 @@ def account_ids(home) -> set:
     return ids
 
 
-def _same_account(own_ids: set, home: str):
+def _same_account(own_ids: set, home: str, skip: str = ""):
     """The saved Zalo connection already signed in as one of `own_ids`, in another folder than `home`, or None.
 
     Field reports 19-20/11/2026: a second Zalo connection is only safe when it is another account. Zalo keeps one live
@@ -108,7 +109,7 @@ def _same_account(own_ids: set, home: str):
     except Exception:       # noqa: BLE001 - unsure means do not block a sign-in
         return None
     for c in conns:
-        if c.get("connector_id") != "zalo":
+        if c.get("connector_id") != "zalo" or (skip and c.get("id") == skip):
             continue
         h = str(((c.get("env") or {}).get("HOME")) or ((c.get("config") or {}).get("home_dir")) or "")
         if not h or os.path.realpath(h) == os.path.realpath(home):
@@ -120,9 +121,12 @@ def _same_account(own_ids: set, home: str):
 
 def _finish_ok(sess, obj):
     own = {str(obj.get(k)).strip() for k in ("ownId", "own_id") if str(obj.get(k) or "").strip()}
-    dup = _same_account(own | account_ids(sess["home"]), sess["home"])
+    old = str(sess.get("replace") or "")
+    dup = _same_account(own | account_ids(sess["home"]), sess["home"], old)
     if dup:
-        ten = str(dup.get("label") or "Zalo")
+        # A staff member is not told the name of an account outside their own area.
+        mine = not sess.get("staff_team") or mcp_store.staff_team_of(dup) == sess["staff_team"]
+        ten = str(dup.get("label") or "Zalo") if mine else "một chỗ khác trong Hana"
         sess.update(state="error", duplicate=True, error=localefmt.chu(
             f"Nick Zalo vừa quét đã kết nối sẵn ở \"{ten}\". Hai kết nối cùng một nick sẽ giành nhau và bot lỡ tin, nên "
             "Hana không thêm kết nối này. Muốn nối nick khác: mở app Zalo bằng nick đó rồi quét lại.",
@@ -132,10 +136,27 @@ def _finish_ok(sess, obj):
         return
     label = (obj.get("displayName") or obj.get("display_name") or obj.get("name")
              or obj.get("ownId") or obj.get("own_id") or sess["label"] or "Zalo")
-    cid, err = mcp_store.add_connection("zalo", {
-        "label": str(label)[:60],
-        "config": {"home_dir": sess["home"]},
-    })
+    config = {"home_dir": sess["home"]}
+    if sess.get("staff_team"):
+        config["staff_team"] = sess["staff_team"]
+    if old:
+        # Signing the same slot in again: the connection keeps its id, so the bots on it stay attached.
+        cid, err = old, None
+        old_home = mcp_store.home_dirs().get(old) or ""
+        if not mcp_store.update_connection(old, {"label": str(label)[:60], "config": config}):
+            err = localefmt.chu("kết nối cũ không còn", "the old connection is gone")
+        else:
+            try:
+                import mcp_client
+                mcp_client.pool.invalidate(old)
+            except Exception:  # noqa: BLE001 - the next call starts a session with the new folder anyway
+                pass
+            # The replaced sign-in must not stay on disk. Only a folder this module made is removed.
+            p = Path(old_home) if old_home else None
+            if p and p.parent == STATE_DIR / "connector-home" and p.name.startswith("zalo-") and str(p) != sess["home"]:
+                shutil.rmtree(p, ignore_errors=True)
+    else:
+        cid, err = mcp_store.add_connection("zalo", {"label": str(label)[:60], "config": config})
     if err:
         sess.update(state="error", error=localefmt.chu(f"Đăng nhập được nhưng không lưu kết nối: {err}",
                                                        f"Signed in, but the connection could not be saved: {err}"))
@@ -221,7 +242,7 @@ def _watchdog(sid):
         cancel(sid, keep=True)
 
 
-def start(label=None):
+def start(label=None, staff_team="", replace=""):
     """Bắt đầu 1 phiên đăng nhập QR. Trả {ok, sid} hoặc {ok:False, error}."""
     _sweep()
     argv = _npx_argv()
@@ -247,7 +268,8 @@ def start(label=None):
     except OSError as e:
         return {"ok": False, "error": localefmt.chu(f"Không chạy được npx: {e}", f"Could not run npx: {e}")}
     _sessions[sid] = {"state": "starting", "qr": "", "label": (label or "").strip(),
-                      "conn_id": "", "error": "", "proc": proc, "home": home, "ts": time.time()}
+                      "conn_id": "", "error": "", "proc": proc, "home": home, "ts": time.time(),
+                      "staff_team": staff_team, "replace": replace}
     threading.Thread(target=_reader, args=(sid,), daemon=True).start()
     threading.Thread(target=_watchdog, args=(sid,), daemon=True).start()
     return {"ok": True, "sid": sid}
@@ -260,6 +282,11 @@ def status(sid):
                                                        "The sign-in session does not exist (expired?)")}
     return {"state": sess["state"], "qr": sess.get("qr", ""), "label": sess.get("label", ""),
             "conn_id": sess.get("conn_id", ""), "error": sess.get("error", "")}
+
+
+def team_of(sid) -> str:
+    """The staff area that opened this sign-in, "" for the owner's own."""
+    return str((_sessions.get(str(sid or "")) or {}).get("staff_team") or "")
 
 
 def cancel(sid, keep=False):
